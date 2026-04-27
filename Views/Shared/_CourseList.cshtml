@@ -1,0 +1,49 @@
+﻿@model List<CourseHub.Models.Courses.Course>
+@using CourseHub.Models.Courses
+@using CourseHub.Utilities
+
+<div class="container">
+    @if (Model.Count > 0)
+    {
+        <div class="m-0 top-0">
+            <h2 class="px-4 px-md-2 py-2 fw-normal">Courses</h2>
+
+            @foreach (Course course in Model)
+            {
+                <div class="bg-light shadow-sm rounded-1 my-4 p-3">
+                    <p class="m-0 p-0 fs-5 mb-3">@course.Name</p>
+                    <div class="row">
+                        <div class="col-auto col-md-4 col-lg-2">
+                            <img src="~/Content/Images/DefaultImage.jpg" class="w-100 h-auto" />
+                        </div>
+                        <div class="mt-2 col d-flex flex-column">
+                            <p class="m-0 p-0">Difficulty: <span class="fw-semibold">@course.Level</span></p>
+                            <p class="m-0 p-0 pt-1">Price: <span class="fw-semibold">@course.Price.ToString("C2")</span></p>
+                            <div class="flex-grow-1"></div>
+                            <p class="m-0 p-0 mt-2 text-muted text-uppercase small">Released: <span class="fw-semibold">@course.CreatedAt.ToString("dd MMM yyyy")</span></p>
+                        </div>
+                        <div class="mt-4 mb-1 col-lg-4 col-xl-3 col-12 d-flex flex-column">
+                            @if (Session["StudentId"] == null)
+                            {
+                                <a href="@Url.LowerAction("Login", "Home")" class="mt-auto btn btn-dark">Log In to Access</a>
+                            }
+                            else
+                            {
+                                <a href="@Url.LowerAction("Course", "Courses")" class="mt-auto btn btn-dark">Go To Course</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="row d-flex justify-content-center">
+            <p class="text-center fs-5 text-muted p-0 m-0 d-flex align-items-center justify-content-center w-100" style="min-height:400px">
+                No Courses To Show
+            </p>
+        </div>
+    }
+</div>

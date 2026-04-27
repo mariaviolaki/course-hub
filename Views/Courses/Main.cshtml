@@ -1,0 +1,124 @@
+﻿@model List<CourseHub.Models.Courses.Course>
+@using CourseHub.Models.Courses
+@using CourseHub.Utilities
+
+@{
+    ViewBag.Title = "Main";
+}
+
+<div class="container">
+    <div class="row justify-content-lg-start justify-content-around mt-5">
+        <div class="col-4 shadow-sm px-0 px-md-4 py-4 filter-panel" style="width:300px">
+            <h3 class="p-2 fw-light">Filter Courses</h3>
+
+            <hr class="m-0 mt-4" style="color: #484848" />
+
+            <button class="btn btn-outline-light w-100 text-start ps-3 py-2 rounded-0 border-0 text-dark fw-semibold text-uppercase" data-bs-toggle="collapse" data-bs-target="#categoryFilter">
+                Categories
+            </button>
+            <div id="categoryFilter" class="collapse">
+                <div class="pt-2 pb-3 px-3">
+                    @foreach (CourseCategory category in Enum.GetValues(typeof(CourseCategory)))
+                    {
+                        if (category != CourseCategory.None)
+                        {
+                            <div class="form-check mt-1">
+                                <input type="checkbox" class="category form-check-input" value="@category" />
+                                <label class="form-check-label w-100 ps-2">@category.GetDisplayName()</label>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <hr class="m-0" style="color: #484848" />
+
+            <button class="btn btn-outline-light w-100 text-start ps-3 py-2 rounded-0 border-0 text-dark fw-semibold text-uppercase" data-bs-toggle="collapse" data-bs-target="#levelFilter">
+                Level
+            </button>
+            <div id="levelFilter" class="collapse">
+                <div class="pt-2 pb-3 px-3">
+                    @foreach (CourseLevel level in Enum.GetValues(typeof(CourseLevel)))
+                    {
+                        if (level != CourseLevel.None)
+                        {
+                            <div class="form-check mt-1">
+                                <input type="checkbox" class="level form-check-input" value="@level" />
+                                <label class="form-check-label w-100 ps-2">@level.GetDisplayName()</label>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <hr class="m-0" style="color: #484848" />
+
+            <button class="btn btn-outline-light w-100 text-start ps-3 py-2 rounded-0 border-0 text-dark fw-semibold text-uppercase" data-bs-toggle="collapse" data-bs-target="#priceFilter">
+                Price Range
+            </button>
+            <div id="priceFilter" class="collapse">
+                <div class="pt-2 pb-3 px-3">
+                    <input id="priceSlider" type="range" min="0" max="200" step="10" value="@ViewBag.MaxPrice" class="form-range" style="width: 100%" />
+                    <div class="d-flex justify-content-between">
+                        <span class="bg-light px-2 d-inline-block text-center border rounded-start">0</span>
+                        <span class="px-1"><span class="fw-normal">Max: </span>$<span class="fw-semibold" id="priceText"></span></span>
+                        <span class="bg-light px-2 d-inline-block text-center border rounded-end">@ViewBag.MaxPrice</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="m-0" style="color: #484848" />
+
+        </div>
+        <div class="col-lg-8 col-12 px-5">
+            <div id="courseList" class="d-flex justify-content-around">
+                @Html.Partial("_CourseList", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const maxPrice = @ViewBag.MaxPrice;
+
+    const slider = document.getElementById("priceSlider");
+    const text = document.getElementById("priceText");
+
+    slider.addEventListener("input", (event) => updateMaxPriceText(event.target.value));
+    slider.addEventListener("change", applyFilters);
+    document.querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", applyFilters));
+
+    text.innerText = slider.value;
+
+    function updateMaxPriceText(value)
+    {
+        text.innerText = value;
+    }
+
+    function applyFilters()
+    {
+        const params = new URLSearchParams();
+
+        const categories = getCheckedValues("category");
+        const levels = getCheckedValues("level");
+
+        if (categories.length > 0)
+            params.set("categories", categories.join(","));
+        if (levels.length > 0)
+            params.set("levels", levels.join(","));
+        if (slider.value !== maxPrice)
+            params.set("maxPrice", slider.value);
+
+        fetch(`/Courses/MainFiltered?${params}`)
+            .then(resp => resp.text())
+            .then(html => {
+                document.getElementById("courseList").innerHTML = html;
+            });
+    }
+
+    function getCheckedValues(className)
+    {
+        const checkedBoxes = [...document.querySelectorAll(`.${className}:checked`)];
+        return checkedBoxes.map(cb => cb.value);
+    }
+</script>

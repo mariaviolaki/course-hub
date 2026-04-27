@@ -1,0 +1,29 @@
+﻿@model CourseHub.Models.StudentCourses.StudentCourseMainViewModel
+@using CourseHub.Utilities
+
+@{
+    ViewBag.Title = @Model.CourseName;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col m-5">
+            <h2 class="fw-normal">@Model.CourseName</h2>
+            <p class="text-muted mt-2 fs-5">@Model.CourseDescription</p>
+
+            @if (Model.StudentUsername == null)
+            {
+                @*<form method="post" action="@Url.Action("BuyCourse", "Courses", new { id = Model.CourseId })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-dark mt-5">Buy Now</button>
+            </form>*@
+
+                <form method="post" action="@Url.LowerAction("BuyCourse", "Courses", new { id = Model.CourseId })">
+                    @Html.AntiForgeryToken()
+                    <button type="submit">TEST BUY</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+

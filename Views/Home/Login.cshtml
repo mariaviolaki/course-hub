@@ -1,0 +1,37 @@
+﻿@model CourseHub.Models.Students.StudentLoginViewModel
+@using CourseHub.Utilities
+
+@{
+    ViewBag.Title = "Log In";
+}
+
+<div class="container d-flex justify-content-center">
+    <div class="d-flex flex-column pt-5">
+        <form action="@Url.LowerAction("Login", "Home")" method="post" class="card p-4 border-0 shadow-lg">
+            @Html.AntiForgeryToken()
+            <h2 class="text-center fw-bold text-dark mb-3 p-3">Log In</h2>
+
+            <div class="card-body d-flex flex-column align-items-center">
+                <div class="form-floating mb-3 mx-4">
+                    <input id="Username" name="Username" required type="text" class="form-control ps-3 pe-3" placeholder="jdoe">
+                    <label for="Username">Username</label>
+                </div>
+                <div class="form-floating mb-3 mx-4">
+                    <input id="Password" name="Password" required type="password" class="form-control ps-3 pe-3" placeholder="password123">
+                    <label for="Password">Password</label>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="form-control btn btn-dark mt-2">Log In</button>
+            </div>
+        </form>
+        <p class="text-center mt-3 text-muted small">
+            Not a member?
+            <a href="@Url.LowerAction("Signup", "Home")" class="text-decoration-none text-dark fw-semibold">
+                Sign Up
+            </a>
+            instead.
+        </p>
+    </div>
+</div>

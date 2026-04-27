@@ -1,0 +1,58 @@
+﻿@model CourseHub.Models.Students.StudentSignupViewModel
+@using CourseHub.Utilities
+
+@{
+    ViewBag.Title = "Sign Up";
+}
+
+<div class="container d-flex justify-content-center">
+    <div class="d-flex flex-column pt-5">
+        <form method="post" action="@Url.LowerAction("Signup", "Home")" class="card p-4 border-0 shadow-lg">
+            @Html.AntiForgeryToken()
+
+            <h2 class="text-center fw-bold text-dark mb-3 p-3">Sign Up</h2>
+
+            <div class="card-body d-flex flex-column align-items-center">
+                <div class="form-floating mb-3 mx-4">
+                    <input id="FirstName" name="FirstName" required type="text" class="form-control ps-3 pe-3" placeholder="John">
+                    <label for="FirstName">First Name</label>
+                </div>
+                <div class="form-floating mb-3 mx-4">
+                    <input id="LastName" name="LastName" required type="text" class="form-control ps-3 pe-3" placeholder="Doe">
+                    <label for="LastName">Last Name</label>
+                </div>
+                <div class="form-floating mb-3 mx-4">
+                    <input id="Email" name="Email" required type="email" class="form-control ps-3 pe-3" placeholder="johndoe@example.com">
+                    <label for="Email">Email</label>
+                    <div>@Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })</div>
+                </div>
+                <div class="form-floating mb-3 mx-4">
+                    <input id="Username" name="Username" required type="text" class="form-control ps-3 pe-3" placeholder="jdoe">
+                    <label for="Username">Username</label>
+                    <div>@Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })</div>
+                </div>
+                <div class="form-floating mb-3 mx-4">
+                    <input id="Password" name="Password" required type="password" class="form-control ps-3 pe-3" placeholder="password123">
+                    <label for="Password">Password</label>
+                    <div>@Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })</div>
+                </div>
+                <div class="form-floating mb-1 mx-4">
+                    <input id="ConfirmPassword" name="ConfirmPassword" required type="password" class="form-control ps-3 pe-3" placeholder="password123">
+                    <label for="ConfirmPassword">Confirm Password</label>
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger mb-2" })
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="form-control btn btn-dark mt-2 mb-2">Sign Up</button>
+            </div>
+        </form>
+        <p class="text-center mt-3 text-muted small">
+            Already a member?
+            <a href="@Url.LowerAction("Login", "Home")" class="text-decoration-none text-dark fw-semibold">
+                Log In
+            </a>
+            instead.
+        </p>
+    </div>
+</div>
