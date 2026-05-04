@@ -19,5 +19,25 @@ namespace CourseHub.Utilities
         {
             return url.Action(action, controller, routeValues).ToLowerInvariant();
         }
+
+        public static RedirectResult RedirectToLowerAction(this Controller c, string action, object routeValues = null)
+        {
+            string controllerName = c.ControllerContext.RouteData.Values["controller"]?.ToString();
+            return RedirectToLowerAction(c, action, null, routeValues);
+        }
+
+        public static RedirectResult RedirectToLowerAction(this Controller c, string action, string controller, object routeValues = null)
+        {
+            UrlHelper url = new UrlHelper(c.Request.RequestContext);
+            string urlString = url.LowerAction(action, controller, routeValues);
+            return new RedirectResult(urlString);
+        }
+
+        public static RedirectResult RedirectToLowerRoute(this Controller c, string routeName, object routeValues = null)
+        {
+            UrlHelper url = new UrlHelper(c.Request.RequestContext);
+            string urlString = url.RouteUrl(routeName, routeValues)?.ToLowerInvariant();
+            return new RedirectResult(urlString);
+        }
     }
 }

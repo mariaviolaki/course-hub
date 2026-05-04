@@ -8,6 +8,7 @@ using CourseHub.Data;
 using CourseHub.Models.Courses;
 using CourseHub.Models.StudentCourses;
 using CourseHub.Models.Students;
+using CourseHub.Utilities;
 
 namespace CourseHub.Controllers
 {
@@ -15,9 +16,12 @@ namespace CourseHub.Controllers
     {
         CourseHubContext db = new CourseHubContext();
 
-        public ActionResult Main()
+        public ActionResult Courses()
         {
             //db.Courses.RemoveRange(db.Courses);
+            //db.SaveChanges();
+
+            //db.StudentCourses.RemoveRange(db.StudentCourses);
             //db.SaveChanges();
 
             List<Course> courseList = db.Courses.OrderByDescending(c => c.CreatedAt).ToList();
@@ -87,7 +91,7 @@ namespace CourseHub.Controllers
                 db.SaveChanges();
             }
 
-            return RedirectToAction("Course", new { id });
+            return this.RedirectToLowerAction("Course", new { id });
         }
     }
 }

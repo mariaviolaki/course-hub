@@ -22,7 +22,8 @@ namespace CourseHub.Data
                         Level = CourseLevel.Beginner,
                         Price = 50m,
                         CreatedAt = new DateTime(2023, 4, 23),
-                        Description = "Learn the fundamentals of programming using basic syntax, logic, and problem-solving techniques."
+                        Description = "Learn the fundamentals of programming using basic syntax, logic, and problem-solving techniques.",
+                        ImageName = "1777294790.jpg"
                     },
 
                     new Course()
@@ -32,7 +33,8 @@ namespace CourseHub.Data
                         Level = CourseLevel.Intermediate,
                         Price = 67.99m,
                         CreatedAt = new DateTime(2020, 2, 5),
-                        Description = "Understand core data structures and algorithms for efficient problem solving and coding interviews."
+                        Description = "Understand core data structures and algorithms for efficient problem solving and coding interviews.",
+                        ImageName = "1777294832.png"
                     },
 
                     new Course()
@@ -42,7 +44,8 @@ namespace CourseHub.Data
                         Level = CourseLevel.Beginner,
                         Price = 120m,
                         CreatedAt = new DateTime(2022, 9, 1),
-                        Description = "Build simple websites using HTML, CSS, and JavaScript fundamentals."
+                        Description = "Build simple websites using HTML, CSS, and JavaScript fundamentals.",
+                        ImageName = "1777294965.jpg"
                     },
 
                     new Course()
@@ -52,7 +55,8 @@ namespace CourseHub.Data
                         Level = CourseLevel.Expert,
                         Price = 199.99m,
                         CreatedAt = new DateTime(2021, 6, 15),
-                        Description = "Deep dive into complex algorithms, optimization techniques, and advanced problem-solving strategies."
+                        Description = "Deep dive into complex algorithms, optimization techniques, and advanced problem-solving strategies.",
+                        ImageName = "1777294986.jpg"
                     },
 
                     new Course()
@@ -73,7 +77,8 @@ namespace CourseHub.Data
                         Level = CourseLevel.Beginner,
                         Price = 40m,
                         CreatedAt = new DateTime(2019, 1, 20),
-                        Description = "Master basic English grammar rules, sentence structure, and everyday usage."
+                        Description = "Master basic English grammar rules, sentence structure, and everyday usage.",
+                        ImageName = "1777295148.jpg"
                     },
 
                     new Course()

@@ -16,23 +16,30 @@
 <body>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark p-0 m-0">
         <div class="container my-0 py-0">
-            <a href="@Url.LowerAction("Main", "Home")" class="navbar-brand">CourseHub</a>
+            <a href="@Url.LowerAction("Home", "Home")" class="navbar-brand">CourseHub</a>
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    <li><a href="@Url.LowerAction("Main", "Courses")" class="btn btn-dark rounded-0 px-3 py-sm-3 py-3 w-100 w-sm-auto text-start">Courses</a></li>
+                    <li><a href="@Url.LowerAction("Courses", "Courses")" class="btn btn-dark rounded-0 px-3 py-sm-3 py-3 w-100 w-sm-auto text-start">Courses</a></li>
                 </ul>
 
                 <ul class="navbar-nav">
                     @{
                         if (Session["StudentId"] != null)
                         {
-                            if (currentController == "profile" && currentAction == "main")
+                            if (currentController == "profile" && currentAction == "profile")
                             {
-                                <li><a href="@Url.LowerAction("Logout", "Home")" class="btn btn-dark rounded-0 px-3 py-sm-3 py-3 w-100 w-sm-auto text-start">Log Out</a></li>
+                                <li>
+                                    <form method="post" action="@Url.LowerAction("Logout", "Home")">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-dark rounded-0 px-3 py-sm-3 py-3 w-100 w-sm-auto text-start">
+                                            Log Out
+                                        </button>
+                                    </form>
+                                </li>
                             }
                             else
                             {
@@ -52,10 +59,15 @@
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-start bg-dark m-0 pt-2 rounded-0">
                                         <li class="m-0 p-0">
-                                            <a href="@Url.LowerAction("Main", "Profile")" class="btn btn-dark text-start w-100 ps-4 rounded-0">Profile</a>
+                                            <a href="@Url.LowerAction("Profile", "Profile")" class="btn btn-dark text-start w-100 ps-4 rounded-0">Profile</a>
                                         </li>
                                         <li class="m-0 p-0">
-                                            <a href="@Url.LowerAction("Logout", "Home")" class="btn btn-dark text-start w-100 ps-4 rounded-0">Log Out</a>
+                                            <form method="post" action="@Url.LowerAction("Logout", "Home")">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-dark text-start w-100 ps-4 rounded-0">
+                                                    Log Out
+                                                </button>
+                                            </form>
                                         </li>
                                     </ul>
                                 </li>
@@ -81,10 +93,19 @@
             </div>
         </div>
     </nav>
-    <div class="container body-content">
-        @RenderBody()
+    <div class="m-0 p-0">
+        @if (currentController == "home" && currentAction == "home")
+        {
+            @RenderBody()
+        }
+        else
+        {
+            <div class="container body-content p-5">
+                @RenderBody()
+            </div>
+        }
         <hr />
-        <footer>
+        <footer class="container">
             <p>&copy; @DateTime.Now.Year - CourseHub</p>
         </footer>
     </div>

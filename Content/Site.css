@@ -18,3 +18,51 @@ select,
 textarea {
     max-width: 280px;
 }
+
+.blurred-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+    .blurred-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: inherit;
+        background-size: cover;
+        background-position: center;
+        filter: blur(8px);
+        transform: scale(1.1);
+    }
+
+.bg-dimmer {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.blurred-bg-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: absolute;
+    inset: 0;
+}
+
+.bg-image {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bg-image-content {
+    position: relative;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}

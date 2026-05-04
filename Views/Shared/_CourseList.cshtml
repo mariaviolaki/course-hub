@@ -14,7 +14,15 @@
                     <p class="m-0 p-0 fs-5 mb-3">@course.Name</p>
                     <div class="row">
                         <div class="col-auto col-md-4 col-lg-2">
-                            <img src="~/Content/Images/DefaultImage.jpg" class="w-100 h-auto" />
+                            @{ 
+                                string imagePath = course.ImageName == null
+                                    ? "~/Content/Images/DefaultImage.jpg"
+                                    : $"{Constants.ImagePathCourses}{course.ImageName}";
+
+                                System.Diagnostics.Debug.Print(imagePath);
+                            }
+
+                            <img src=@Url.Content(imagePath) class="w-100 h-auto" />
                         </div>
                         <div class="mt-2 col d-flex flex-column">
                             <p class="m-0 p-0">Difficulty: <span class="fw-semibold">@course.Level</span></p>
@@ -29,7 +37,7 @@
                             }
                             else
                             {
-                                <a href="@Url.LowerAction("Course", "Courses")" class="mt-auto btn btn-dark">Go To Course</a>
+                                <a href="@Url.LowerAction("Course", "Courses", new { id = course.Id })" class="mt-auto btn btn-dark">Go To Course</a>
                             }
                         </div>
                     </div>

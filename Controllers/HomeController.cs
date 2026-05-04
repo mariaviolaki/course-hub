@@ -1,10 +1,11 @@
 ﻿using System;
-using System.Diagnostics;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using CourseHub.Data;
-using CourseHub.Models;
+using CourseHub.Models.Courses;
 using CourseHub.Models.Students;
+using CourseHub.Utilities;
 
 namespace CourseHub.Controllers
 {
@@ -12,9 +13,15 @@ namespace CourseHub.Controllers
     {
         CourseHubContext db = new CourseHubContext();
 
-        public ActionResult Main()
+        public ActionResult Home()
         {
-            return View();
+            List<CourseSummaryViewModel> courses = db.Courses
+                .Select(c => new CourseSummaryViewModel() { Name = c.Name, Level = c.Level, ImageName = c.ImageName })
+                .Where(c => c.ImageName != null && c.ImageName != "")
+                .Take(5)
+                .ToList();
+
+            return View(courses);
         }
 
         public ActionResult Signup()
@@ -57,7 +64,8 @@ namespace CourseHub.Controllers
             Session["StudentId"] = student.Id;
             Session["StudentUsername"] = student.Username;
             Session["StudentProfileImage"] = student.ProfileImageName;
-            return RedirectToRoute("Profile");
+
+            return this.RedirectToLowerRoute("Profile");
         }
 
         public ActionResult Login()
@@ -79,7 +87,8 @@ namespace CourseHub.Controllers
             Session["StudentId"] = student.Id;
             Session["StudentUsername"] = student.Username;
             Session["StudentProfileImage"] = student.ProfileImageName;
-            return RedirectToRoute("ProfileMain");
+
+            return this.RedirectToLowerRoute("ProfileMain");
         }
 
         [HttpPost]
@@ -89,7 +98,7 @@ namespace CourseHub.Controllers
             Session.Clear();
             Session.Abandon();
 
-            return RedirectToRoute("HomeMain");
+            return this.RedirectToLowerRoute("HomeMain");
         }
     }
 }

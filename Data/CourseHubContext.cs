@@ -17,6 +17,8 @@ namespace CourseHub.Data
         // Note that this will overwrite data annotations for keys in tables
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Course>().Property(c => c.Rating).HasPrecision(2, 1);
+
             /* Configure Many-to-Many relationship between students and courses */
 
             modelBuilder.Entity<StudentCourse>()

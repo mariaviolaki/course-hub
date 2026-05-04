@@ -13,15 +13,14 @@
 
             @if (Model.StudentUsername == null)
             {
-                @*<form method="post" action="@Url.Action("BuyCourse", "Courses", new { id = Model.CourseId })">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-dark mt-5">Buy Now</button>
-            </form>*@
-
                 <form method="post" action="@Url.LowerAction("BuyCourse", "Courses", new { id = Model.CourseId })">
                     @Html.AntiForgeryToken()
-                    <button type="submit">TEST BUY</button>
+                    <button type="submit" class="btn btn-dark mt-5">Buy Now</button>
                 </form>
+            }
+            else
+            {
+                <p class="mt-5 text-muted">You have already purchased this course.</p>
             }
         </div>
     </div>

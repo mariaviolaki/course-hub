@@ -171,3 +171,5 @@ C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.
 C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.StudentCourses.resources
 C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.ProfileImageName.resources
 C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.CourseDescription.resources
+C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.CourseImages.resources
+C:\Users\gxyrafis\Desktop\Projects\MVC\CourseHub\obj\Debug\CourseHub.Migrations.CourseRating.resources

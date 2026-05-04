@@ -9,6 +9,7 @@ namespace CourseHub.Utilities
     {
         public static string ImagePathRoot = "/Content/Images/";
         public static string ImagePathStudents = ImagePathRoot + "Students/";
+        public static string ImagePathCourses = ImagePathRoot + "Courses/";
         public static string ImagePathIcons = ImagePathRoot + "Icons/";
     }
 }

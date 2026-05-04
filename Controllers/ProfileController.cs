@@ -11,7 +11,8 @@ namespace CourseHub.Controllers
     {
         CourseHubContext db = new CourseHubContext();
 
-        public ActionResult Main()
+        [ActionName("Profile")]
+        public ActionResult ProfileMain()
         {
             object sessionStudentId = Session["StudentId"];
             if (sessionStudentId == null) return RedirectToAction("Login", "Home");
@@ -87,7 +88,7 @@ namespace CourseHub.Controllers
 
             db.SaveChanges();
 
-            return RedirectToRoute("ProfileMain");
+            return this.RedirectToLowerRoute("ProfileMain");
         }
     }
 }

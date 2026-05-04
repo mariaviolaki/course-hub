@@ -1,0 +1,139 @@
+﻿@model List<CourseHub.Models.Courses.CourseSummaryViewModel>
+@using CourseHub.Utilities
+@using CourseHub.Models.Courses
+
+@{
+    ViewBag.Title = "CourseHub";
+}
+
+
+<main class="m-0 p-0">
+    <div style="height: 50px;"></div>
+    <div class="row w-100 m-0 p-0">
+        <div class="blurred-bg" style="background-image: url('@Url.Content(Constants.ImagePathRoot + "MainPageImage.jpg")'); height: 400px;">
+            <div class="bg-dimmer"></div>
+            <div class="blurred-bg-content">
+                <p class="blurred-bg-text text-center text-light text-uppercase fw-light m-0 p-0">Learn Essential</p>
+                <p class="blurred-bg-text text-center text-light text-uppercase fw-light m-0 p-0">Career and Life Skills</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+
+        <div class="row py-4">
+            <h3 class="fw-normal">Top Rated Courses</h3>
+        </div>
+
+        <div class="row pb-5" style="overflow: hidden; display: flex; flex-direction: row; justify-content: space-between">
+
+            <div class="justify-content-start align-items-center" style="width: 70px; height: auto; display: flex;">
+                <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto;" onclick="scrollCourses(-1)" />
+            </div>
+
+            <div id="course-track" style="display: flex; flex-direction: row; flex: 1; justify-content: center">
+                @foreach (CourseSummaryViewModel course in Model)
+                {
+                    string imagePath = string.IsNullOrWhiteSpace(course.ImageName)
+                        ? $"{Constants.ImagePathRoot}DefaultImage.jpg"
+                        : $"{Constants.ImagePathCourses}{course.ImageName}";
+
+                    <div class="course-card" style="display: flex; flex: 0 0 320px; padding: 0 10px">
+                        <div class="bg-image p-5 rounded" style="background-image: url('@Url.Content(imagePath)');">
+                            <div class="bg-dimmer"></div>
+                            <div class="bg-image-content text-white fs-5" style="height: 80px">
+                                <p class="m-0 p-0 fw-semibold">@course.Name</p>
+                                <div style="flex-grow: 1;"></div>
+                                <p class="m-0 p-0">Level: @course.Level.ToString()</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex align-items-center justify-content-end" style="width: 70px; height: auto; display: flex;">
+                <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto; transform: scaleX(-1)" onclick="scrollCourses(1)" />
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script>
+    const maxVisibleCourses = 3;
+    let visibleCourses = maxVisibleCourses;
+    let courseIndex = 0;
+
+    const courseTrack = document.getElementById("course-track");
+    let courseCards = Array.from(courseTrack.children);
+
+    for (let i = @Model.Count - 1; i > visibleCourses; i--)
+    {
+        const clone = courseCards[i].cloneNode(true);
+        courseTrack.insertBefore(clone, courseTrack.firstChild);
+    }
+
+    for (let i = 0; i < visibleCourses; i++)
+    {
+        const clone = courseCards[i].cloneNode(true);
+        courseTrack.appendChild(clone);
+    }
+
+    courseCards = Array.from(courseTrack.children);
+    courseIndex = visibleCourses - 1;
+    showVisibleCourses();
+
+    
+    function resizeCourseContainer()
+    {
+        const width = window.innerWidth;
+
+        if (width <= 800) visibleCourses = maxVisibleCourses - 2;
+        else if (width <= 1300) visibleCourses = maxVisibleCourses - 1;
+        else visibleCourses = maxVisibleCourses;
+
+        courseIndex = 0;
+        showVisibleCourses();
+    }
+
+    function scrollCourses(direction)
+    {
+        const maxIndex = 2 * maxVisibleCourses - visibleCourses + 1;
+
+        courseIndex += direction;
+
+        if (courseIndex < 0)
+            courseIndex = maxIndex;
+        else if (courseIndex > maxIndex)
+            courseIndex = 0;
+
+        showVisibleCourses();
+    }
+
+    function showVisibleCourses()
+    {
+        for (let i = 0; i < courseCards.length; i++)
+        {
+            const element = courseCards[i];
+            const isVisible = i >= courseIndex && i < courseIndex + visibleCourses;
+
+            if (isVisible) element.style.display = "block";
+            else element.style.display = "none";
+        }
+    }
+
+    window.addEventListener("resize", resizeCourseContainer);
+</script>
+
+<style>
+    .blurred-bg-text {
+        font-size: 40px;
+    }
+
+    @@media(max-width: 600px) {
+        .blurred-bg-text {
+            font-size: 34px;
+        }
+    }
+</style>

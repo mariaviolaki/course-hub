@@ -30,7 +30,12 @@ namespace CourseHub.Models.Courses
         [Range(0, 10000)]
         public decimal Price { get; set; }
 
+        [Range(1, 5)]
+        public decimal Rating { get; set; }
+
         public DateTime CreatedAt { get; set; }
+
+        public string ImageName { get; set; }
 
         public virtual ICollection<StudentCourse> StudentCourses { get; set; }
     }
