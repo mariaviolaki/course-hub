@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using CourseHub.Models.StudentCourses;
+using CourseHub.Models.Users;
 
 namespace CourseHub.Models.Courses
 {
@@ -33,9 +32,15 @@ namespace CourseHub.Models.Courses
         [Range(1, 5)]
         public decimal Rating { get; set; }
 
+        [Required]
         public DateTime CreatedAt { get; set; }
 
+        [Required]
         public string ImageName { get; set; }
+
+        [Required]
+        public int InstructorId { get; set; }
+        public User Instructor { get; set; }
 
         public virtual ICollection<StudentCourse> StudentCourses { get; set; }
     }

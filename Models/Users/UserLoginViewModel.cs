@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Web.Helpers;
 
-namespace CourseHub.Models.Students
+namespace CourseHub.Models.Users
 {
-    public class StudentLoginViewModel
+    public class UserLoginViewModel
     {
         private string username;
 

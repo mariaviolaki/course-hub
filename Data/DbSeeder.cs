@@ -10,6 +10,7 @@ namespace CourseHub.Data
     {
         public static void Seed(CourseHubContext context)
         {
+            return;
             if (!context.Courses.Any())
             {
                 Course[] courses =

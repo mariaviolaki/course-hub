@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using CourseHub.Models.Courses;
 using CourseHub.Models.StudentCourses;
 
-namespace CourseHub.Models.Students
+namespace CourseHub.Models.Users
 {
-    public class Student
+    public class User
     {
         [Key]
         public int Id { get; set; }
@@ -31,5 +32,7 @@ namespace CourseHub.Models.Students
         public string ProfileImageName { get; set; }
 
         public virtual ICollection<StudentCourse> StudentCourses { get; set; }
+
+        public virtual ICollection<Course> CreatedCourses { get; set; }
     }
 }

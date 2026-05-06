@@ -1,26 +1,42 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\",
+  "WorkspaceRootPath": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\mvc\\coursehub\\views\\home\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\views\\courses\\course.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:views\\courses\\course.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\views\\courses\\newcourse.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:views\\courses\\newcourse.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\models\\courses\\newcourseviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:models\\courses\\newcourseviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\views\\shared\\_courselist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:views\\shared\\_courselist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\views\\home\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:views\\home\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\models\\courses\\coursemainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:models\\courses\\coursemainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\controllers\\coursescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\controllers\\coursescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:controllers\\coursescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|c:\\users\\gxyrafis\\desktop\\projects\\coursehub\\models\\courses\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:models\\courses\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18962BF3-9C52-420F-B336-0038D7FEC7D5}|CourseHub.csproj|solutionrelative:data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,69 +46,124 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T15:10:53.735Z",
+              "Title": "NewCourse.cshtml",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Courses\\NewCourse.cshtml",
+              "RelativeDocumentMoniker": "Views\\Courses\\NewCourse.cshtml",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Courses\\NewCourse.cshtml",
+              "RelativeToolTip": "Views\\Courses\\NewCourse.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAABvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T10:44:23.097Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Site.css",
-              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Content\\Site.css",
-              "RelativeDocumentMoniker": "Content\\Site.css",
-              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Content\\Site.css",
-              "RelativeToolTip": "Content\\Site.css",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAQwEIAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-04-30T09:28:15.878Z"
+              "Title": "_CourseList.cshtml",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Shared\\_CourseList.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_CourseList.cshtml",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Shared\\_CourseList.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_CourseList.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACYAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T10:43:45.092Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Home.cshtml",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Home\\Home.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Home.cshtml",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Home\\Home.cshtml",
+              "RelativeToolTip": "Views\\Home\\Home.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T10:43:19.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Course.cs",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\Course.cs",
+              "RelativeDocumentMoniker": "Models\\Courses\\Course.cs",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\Course.cs",
+              "RelativeToolTip": "Models\\Courses\\Course.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACMAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T10:23:05.976Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Home.cshtml",
-              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Views\\Home\\Home.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Home.cshtml",
-              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Views\\Home\\Home.cshtml",
-              "RelativeToolTip": "Views\\Home\\Home.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAACBAAAAAAAAAA==",
+              "Title": "Course.cshtml",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Courses\\Course.cshtml",
+              "RelativeDocumentMoniker": "Views\\Courses\\Course.cshtml",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Views\\Courses\\Course.cshtml",
+              "RelativeToolTip": "Views\\Courses\\Course.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-30T09:05:20.021Z",
+              "WhenOpened": "2026-05-06T10:16:06.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CourseMainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\CourseMainViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\Courses\\CourseMainViewModel.cs",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\CourseMainViewModel.cs",
+              "RelativeToolTip": "Models\\Courses\\CourseMainViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T10:01:29.838Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\DbSeeder.cs",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "Data\\DbSeeder.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAqwBkAAACHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T12:11:02.194Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "CoursesController.cs",
-              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Controllers\\CoursesController.cs",
-              "RelativeDocumentMoniker": "Controllers\\CoursesController.cs",
-              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Controllers\\CoursesController.cs",
-              "RelativeToolTip": "Controllers\\CoursesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBsAAAAsAAAAAAAAAA==",
+              "Title": "NewCourseViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\NewCourseViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\Courses\\NewCourseViewModel.cs",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Models\\Courses\\NewCourseViewModel.cs",
+              "RelativeToolTip": "Models\\Courses\\NewCourseViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T09:03:10.166Z"
+              "WhenOpened": "2026-05-05T08:22:36.638Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\MVC\\CourseHub\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAABkAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-30T09:07:07.264Z"
+              "DocumentIndex": 6,
+              "Title": "CoursesController.cs",
+              "DocumentMoniker": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Controllers\\CoursesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CoursesController.cs",
+              "ToolTip": "C:\\Users\\gxyrafis\\Desktop\\Projects\\CourseHub\\Controllers\\CoursesController.cs",
+              "RelativeToolTip": "Controllers\\CoursesController.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAiwEgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T08:21:45.195Z",
+              "EditorCaption": ""
             }
           ]
         }

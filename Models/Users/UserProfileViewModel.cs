@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using CourseHub.Models.Courses;
 
-namespace CourseHub.Models.Students
+namespace CourseHub.Models.Users
 {
-    public class StudentProfileViewModel
+    public class UserProfileViewModel
     {
         public int Id { get; set; }
 
@@ -24,6 +22,8 @@ namespace CourseHub.Models.Students
         [Display(Name = "Joined At")]
         public DateTime SignupDate { get; set; }
 
-        public List<Course> Courses { get; set; }
+        public List<Course> StudentCourses { get; set; }
+
+        public List<Course> InstructorCourses { get; set; }
     }
 }

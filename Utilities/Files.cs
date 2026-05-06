@@ -44,10 +44,10 @@ namespace CourseHub.Utilities
             return true;
         }
 
-        public static string SaveUploadedImage(HttpPostedFileBase imageFile, HttpServerUtilityBase server)
+        public static string SaveUploadedImage(HttpPostedFileBase imageFile, string directoryPath, HttpServerUtilityBase server)
         {
             string imageName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName).ToLower();
-            string webPath = Constants.ImagePathStudents + imageName;
+            string webPath = directoryPath + imageName;
             string filesystemPath = server.MapPath(webPath);
 
             imageFile.SaveAs(filesystemPath);

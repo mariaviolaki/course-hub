@@ -1,0 +1,189 @@
+﻿@model CourseHub.Models.Courses.NewCourseViewModel
+@using CourseHub.Utilities
+@using CourseHub.Models.Courses;
+
+@{
+    ViewBag.Title = "Profile – New Course";
+}
+
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <form id="new-course-form" action="@Url.LowerAction("NewCourse", "Courses")" method="post" enctype="multipart/form-data" class="col-12 col-lg-10 col-xl-9 shadow-sm p-4 p-lg-5">
+            @Html.AntiForgeryToken()
+
+            <div class="d-flex flex-lg-row flex-column justify-content-between align-items-center">
+
+                <div style="width: 280px;">
+                    <div class="d-flex justify-content-center mb-4">
+                        <div style="position:relative;">
+                            <img src="@Url.Content($"{Constants.ImagePathRoot}DefaultImage.jpg")"
+                                 id="ProfileImage" class="rounded" style="width:200px; height:120px; object-fit:cover" />
+                            <label for="UploadedImage" class="btn btn-light pe-3 mt-4" style="border: 1px solid black; position: absolute; bottom: -5px; right: -30px;">
+                                <img src="@Url.Content($"{Constants.ImagePathIcons}GearImage.png")" class="me-1 mb-1" style="width:20px; height:20px;" />
+                                <span class="fw-semibold">Edit</span>
+                            </label>
+                            <input type="file" id="UploadedImage" name="UploadedImage" onchange="previewImage(event)" style="display:none" />
+                        </div>
+                    </div>
+
+                    <div class="text-danger p-0 m-0 mb-3" style="width: 100%; text-align: start;">@Html.ValidationMessage("ImageName")</div>
+
+                    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <div style="width: 100%;" class="my-2 mx-4">
+                            <h5 class="m-0 p-0 mb-2 ms-1 fw-normal text-uppercase small">Category</h5>
+                            <select id="Category" name="Category" class="form-select w-100">
+                                @foreach (CourseCategory category in Enum.GetValues(typeof(CourseCategory)))
+                                {
+                                    if (category != CourseCategory.None)
+                                    {
+                                        <option value="@category" class="bg-light p-2">@category.GetDisplayName()</option>
+                                    }
+                                }
+                            </select>
+                            <div class="text-danger">@Html.ValidationMessageFor(m => m.Category)</div>
+                        </div>
+
+                        <div style="width: 100%;" class="my-2 mx-4">
+                            <h5 class="m-0 p-0 mb-2 ms-1 fw-normal text-uppercase small">Difficulty Level</h5>
+                            <select id="Level" name="Level" class="form-select w-100">
+                                @foreach (CourseLevel level in Enum.GetValues(typeof(CourseLevel)))
+                                {
+                                    if (level != CourseLevel.None)
+                                    {
+                                        <option value="@level" class="p-2">@level.GetDisplayName()</option>
+                                    }
+                                }
+                            </select>
+                            <div class="text-danger">@Html.ValidationMessageFor(m => m.Level)</div>
+                        </div>
+
+                        <div class="my-2 mx-4" style="width: 100%;">
+
+                            <input type="hidden" id="Price" , name="Price" />
+
+                            <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center">
+                                <h5 class="m-0 p-0 ms-1 fw-normal text-uppercase small" style="height:auto">Price</h5>
+                                <div class="m-0 p-0 btn-group">
+                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(-10)">-10</button>
+                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-start-0 border-end-0" onclick="addToInteger(-1)">-1</button>
+                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-end-0" onclick="addToInteger(+1)">+1</button>
+                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(+10)">+10</button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-row mt-2">
+                                <input disabled type="text" value="$"
+                                       class="rounded-0 text-center bg-light border border-end-0" style="width: 20px; margin:0; padding:0; border: 0;" />
+                                <input id="price-integer" type="text" placeholder="100"
+                                       class="form-control rounded-0 text-end" />
+                                <input disabled type="text" value="."
+                                       class="rounded-0 text-center bg-light border-top border-bottom" style="width: 14px; margin:0; padding:0; border: 0;" />
+                                <input id="price-fraction" placeholder="00" type="text"
+                                       class="rounded-0 form-control" style="width: 50px" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div>
+                    <div class="form-floating mt-4 mb-3 mx-4" style="width: 280px;">
+                        <input required id="Name" name="Name" type="text" value="@Model.Name" placeholder="Course Name" class="form-control ps-3 pe-3">
+                        <label for="Name">Course Name</label>
+                        <div class="text-danger">@Html.ValidationMessageFor(m => m.Name)</div>
+                    </div>
+
+                    <div class="form-floating mb-3 mx-4" style="width: 280px;">
+                        <textarea required id="Description" name="Description" placeholder="Course Description"
+                                  class="form-control ps-3 pe-3" style="height: 250px;">@Model.Description</textarea>
+                        <label for="Description">Course Description</label>
+                        <div class="text-danger">@Html.ValidationMessageFor(m => m.Description)</div>
+                    </div>
+                </div>
+                                                
+            </div>
+
+            <div class="d-flex justify-content-between mt-5 mx-2">
+                <a class="btn btn-outline-dark text-decoration-none fw-semibold px-3" href="@Url.LowerAction("Profile", "Profile")">Cancel</a>
+                <button type="submit" class="btn btn-dark fw-semibold px-3">Create Course</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentImageUrl;
+    let form;
+    let integerField;
+    let fractionField;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        form = document.getElementById("new-course-form");
+        integerField = document.getElementById("price-integer");
+        fractionField = document.getElementById("price-fraction");
+
+        integerField.addEventListener("input", limitIntegerInput);
+        fractionField.addEventListener("input", limitFractionInput);
+        fractionField.addEventListener("blur", padFractionInput);
+
+        form.addEventListener("submit", () => {
+            const integerValue = parseInt(integerField.value) || 0;
+            const fractionValue = parseInt(fractionField.value) || "0";
+            const priceValue = integerValue + "." + fractionValue.padStart(2, "0");
+
+            document.getElementById("Price").value = priceValue;
+        });
+    });
+
+    function previewImage(event)
+    {
+        const imageElement = document.getElementById("ProfileImage");
+        const uploadedImage = event.target.files[0];
+
+        if (uploadedImage)
+        {
+            if (currentImageUrl) URL.revokeObjectURL(currentImageUrl);
+
+            currentImageUrl = URL.createObjectURL(uploadedImage);
+            imageElement.src = currentImageUrl;
+        }
+    }
+
+    function addToInteger(amount)
+    {
+        const newInteger = (parseInt(integerField.value) || 0) + amount;
+        integerField.value = Math.max(Math.min(newInteger, @CourseConstants.MaxPrice), 0);
+
+        if (newInteger >= @CourseConstants.MaxPrice)
+            fractionField.value = "00";
+    }
+
+    function limitIntegerInput()
+    {
+        const fractionValue = parseInt(fractionField.value) || 0;
+        const maxIntValue = fractionValue == 0 ? @CourseConstants.MaxPrice : (@CourseConstants.MaxPrice - 1);
+
+        let integerValue = integerField.value.replace(/\D/g, "").slice(0, String(@CourseConstants.MaxPrice).length);
+        integerValue = (parseInt(integerValue) || 0) >= maxIntValue ? maxIntValue : integerValue;
+        integerField.value = integerValue;
+    }
+
+    function limitFractionInput()
+    {
+        const integerValue = parseInt(integerField.value) || 0;
+        let fractionValue = parseInt(fractionField.value.replace(/\D/g, "").slice(0, 2)) || 0;
+        fractionValue = Math.max(0, Math.min(fractionValue, 99));
+
+        fractionField.value = fractionValue;
+
+        if (fractionValue > 0 && integerValue >= @CourseConstants.MaxPrice)
+            integerField.value = @CourseConstants.MaxPrice - 1;
+    }
+
+    function padFractionInput()
+    {
+        fractionField.value = fractionField.value.padStart(2, "0");
+    }
+
+</script>

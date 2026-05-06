@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CourseHub.Models.Students
+namespace CourseHub.Models.Users
 {
-    public class StudentSignupViewModel
+    public class UserSignupViewModel
     {
         private string firstName;
         private string lastName;

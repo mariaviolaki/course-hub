@@ -1,4 +1,4 @@
-﻿@model CourseHub.Models.Students.StudentEditViewModel
+﻿@model CourseHub.Models.Users.UserEditViewModel
 @using CourseHub.Utilities
 
 @{
@@ -13,9 +13,9 @@
             <div class="d-flex justify-content-around mb-4">
                 <div style="position:relative;">
                     @{ 
-                        string profileImagePath = Session["StudentProfileImage"] == null
+                        string profileImagePath = Session["ProfileImage"] == null
                             ? $"{Constants.ImagePathRoot}UserImageRound.png"
-                            : $"{Constants.ImagePathStudents}{Session["StudentProfileImage"]}";
+                            : $"{Constants.ImagePathUsers}{Session["ProfileImage"]}";
                     }
                     <img 
                          src="@Url.Content(profileImagePath)"
@@ -57,7 +57,7 @@
             </div>
 
             <div class="d-flex justify-content-between mt-5 mx-2">
-                <a class="btn btn-outline-dark text-decoration-none fw-semibold px-3" href="@Url.LowerAction("Main", "Profile")">Cancel</a>
+                <a class="btn btn-outline-dark text-decoration-none fw-semibold px-3" href="@Url.LowerAction("Profile", "Profile")">Cancel</a>
                 <button type="submit" class="btn btn-dark fw-semibold px-3">Update</button>
             </div>
         </form>

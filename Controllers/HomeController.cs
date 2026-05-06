@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using CourseHub.Data;
 using CourseHub.Models.Courses;
-using CourseHub.Models.Students;
+using CourseHub.Models.Users;
 using CourseHub.Utilities;
 
 namespace CourseHub.Controllers
@@ -31,15 +31,15 @@ namespace CourseHub.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Signup(StudentSignupViewModel studentSignup)
+        public ActionResult Signup(UserSignupViewModel studentSignup)
         {
             if (!ModelState.IsValid) return View(studentSignup);
 
-            bool emailExists = db.Students.Any(s => s.Email == studentSignup.Email);
+            bool emailExists = db.Users.Any(s => s.Email == studentSignup.Email);
             if (emailExists)
                 ModelState.AddModelError("Email", "This email is already registered.");
 
-            bool usernameExists = db.Students.Any(s => s.Username == studentSignup.Username);
+            bool usernameExists = db.Users.Any(s => s.Username == studentSignup.Username);
             if (usernameExists)
                 ModelState.AddModelError("Username", "This username is already taken.");
 
@@ -48,7 +48,7 @@ namespace CourseHub.Controllers
 
             if (!ModelState.IsValid) return View(studentSignup);
 
-            Student student = new Student()
+            User student = new User()
             {
                 FirstName = studentSignup.FirstName,
                 LastName = studentSignup.LastName,
@@ -58,14 +58,14 @@ namespace CourseHub.Controllers
                 SignupDate = DateTime.UtcNow
             };
 
-            db.Students.Add(student);
+            db.Users.Add(student);
             db.SaveChanges();
 
-            Session["StudentId"] = student.Id;
-            Session["StudentUsername"] = student.Username;
-            Session["StudentProfileImage"] = student.ProfileImageName;
+            Session["UserId"] = student.Id;
+            Session["Username"] = student.Username;
+            Session["ProfileImage"] = student.ProfileImageName;
 
-            return this.RedirectToLowerRoute("Profile");
+            return this.RedirectToLowerRoute("ProfileMain");
         }
 
         public ActionResult Login()
@@ -75,18 +75,18 @@ namespace CourseHub.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Login(StudentLoginViewModel studentLogin)
+        public ActionResult Login(UserLoginViewModel studentLogin)
         {
             if (!ModelState.IsValid) return View(studentLogin);
 
             string hashedPassword = Utilities.Security.HashPassword(studentLogin.Password);
 
-            Student student = db.Students.FirstOrDefault(s => s.Username == studentLogin.Username && s.Password == hashedPassword);
+            User student = db.Users.FirstOrDefault(s => s.Username == studentLogin.Username && s.Password == hashedPassword);
             if (student == null) return View(studentLogin);
 
-            Session["StudentId"] = student.Id;
-            Session["StudentUsername"] = student.Username;
-            Session["StudentProfileImage"] = student.ProfileImageName;
+            Session["UserId"] = student.Id;
+            Session["Username"] = student.Username;
+            Session["ProfileImage"] = student.ProfileImageName;
 
             return this.RedirectToLowerRoute("ProfileMain");
         }

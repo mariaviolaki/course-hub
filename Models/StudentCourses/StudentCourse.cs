@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using CourseHub.Models.Courses;
-using CourseHub.Models.Students;
+using CourseHub.Models.Users;
 
 namespace CourseHub.Models.StudentCourses
 {
     public class StudentCourse
     {
         [Key, Column(Order = 0)] // gets overwritten by dbcontext onmodelcreating
-        public int StudentId { get; set; }
-        public Student Student { get; set; }
+        public int UserId { get; set; }
+        public User User { get; set; }
 
         [Key, Column(Order = 1)] // gets overwritten by dbcontext onmodelcreating
         public int CourseId { get; set; }

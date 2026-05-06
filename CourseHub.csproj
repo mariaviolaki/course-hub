@@ -179,19 +179,31 @@
     <Compile Include="Migrations\202604300856326_CourseRating.Designer.cs">
       <DependentUpon>202604300856326_CourseRating.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202605041222298_InstructorToggle.cs" />
+    <Compile Include="Migrations\202605041222298_InstructorToggle.Designer.cs">
+      <DependentUpon>202605041222298_InstructorToggle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202605050758391_CourseInstructor.cs" />
+    <Compile Include="Migrations\202605050758391_CourseInstructor.Designer.cs">
+      <DependentUpon>202605050758391_CourseInstructor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202605060946010_RequiredCourseColumns.cs" />
+    <Compile Include="Migrations\202605060946010_RequiredCourseColumns.Designer.cs">
+      <DependentUpon>202605060946010_RequiredCourseColumns.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Courses\Course.cs" />
     <Compile Include="Models\Courses\CourseConstants.cs" />
     <Compile Include="Models\Courses\CourseEnums.cs" />
     <Compile Include="Models\Courses\CourseMainViewModel.cs" />
     <Compile Include="Models\Courses\CourseSummaryViewModel.cs" />
-    <Compile Include="Models\StudentCourses\StudentCourseMainViewModel.cs" />
-    <Compile Include="Models\Students\Student.cs" />
+    <Compile Include="Models\Courses\NewCourseViewModel.cs" />
+    <Compile Include="Models\Users\User.cs" />
     <Compile Include="Models\StudentCourses\StudentCourse.cs" />
-    <Compile Include="Models\Students\StudentEditViewModel.cs" />
-    <Compile Include="Models\Students\StudentLoginViewModel.cs" />
-    <Compile Include="Models\Students\StudentProfileViewModel.cs" />
-    <Compile Include="Models\Students\StudentSignupViewModel.cs" />
+    <Compile Include="Models\Users\UserEditViewModel.cs" />
+    <Compile Include="Models\Users\UserLoginViewModel.cs" />
+    <Compile Include="Models\Users\UserProfileViewModel.cs" />
+    <Compile Include="Models\Users\UserSignupViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilities\Constants.cs" />
     <Compile Include="Utilities\Files.cs" />
@@ -216,11 +228,6 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
-    <Content Include="Content\Images\Courses\1777294790.jpg" />
-    <Content Include="Content\Images\Courses\1777294832.png" />
-    <Content Include="Content\Images\Courses\1777294965.jpg" />
-    <Content Include="Content\Images\Courses\1777294986.jpg" />
-    <Content Include="Content\Images\Courses\1777295148.jpg" />
     <Content Include="Content\Images\Icons\ArrowLeft.png" />
     <Content Include="Content\Images\Icons\GearImage.png" />
     <Content Include="Content\Images\Icons\WhiteTriangleDown.png" />
@@ -266,9 +273,11 @@
     <Content Include="Views\Courses\Courses.cshtml" />
     <Content Include="Views\Shared\_CourseList.cshtml" />
     <Content Include="Views\Courses\Course.cshtml" />
+    <Content Include="Views\Courses\NewCourse.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Content\Images\Courses\" />
     <Folder Include="Content\Images\Students\" />
   </ItemGroup>
   <ItemGroup>
@@ -338,6 +347,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202604300856326_CourseRating.resx">
       <DependentUpon>202604300856326_CourseRating.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202605041222298_InstructorToggle.resx">
+      <DependentUpon>202605041222298_InstructorToggle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202605050758391_CourseInstructor.resx">
+      <DependentUpon>202605050758391_CourseInstructor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202605060946010_RequiredCourseColumns.resx">
+      <DependentUpon>202605060946010_RequiredCourseColumns.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -2,7 +2,7 @@
 using System.Web;
 using System.Web.Mvc;
 using CourseHub.Data;
-using CourseHub.Models.Students;
+using CourseHub.Models.Users;
 using CourseHub.Utilities;
 
 namespace CourseHub.Controllers
@@ -14,34 +14,34 @@ namespace CourseHub.Controllers
         [ActionName("Profile")]
         public ActionResult ProfileMain()
         {
-            object sessionStudentId = Session["StudentId"];
-            if (sessionStudentId == null) return RedirectToAction("Login", "Home");
+            object sessionUserId = Session["UserId"];
+            if (sessionUserId == null) return RedirectToAction("Login", "Home");
 
-            Student student = db.Students.Include("StudentCourses.Course").FirstOrDefault(s => s.Id == (int)sessionStudentId);
+            User student = db.Users.Include("StudentCourses.Course").FirstOrDefault(s => s.Id == (int)sessionUserId);
             if (student == null) return RedirectToAction("NotFound", "Error");
 
-            StudentProfileViewModel studentProfile = new StudentProfileViewModel();
+            UserProfileViewModel studentProfile = new UserProfileViewModel();
             studentProfile.Id = student.Id;
             studentProfile.FirstName = student.FirstName;
             studentProfile.LastName = student.LastName;
             studentProfile.Email = student.Email;
             studentProfile.Username = student.Username;
             studentProfile.SignupDate = student.SignupDate;
-            studentProfile.Courses = student.StudentCourses.Select(sc => sc.Course).ToList();
+            studentProfile.StudentCourses = student.StudentCourses.Select(sc => sc.Course).ToList();
 
             return View(studentProfile);
         }
 
         public ActionResult Edit()
         {
-            object sessionStudentId = Session["StudentId"];
+            object sessionStudentId = Session["UserId"];
             if (sessionStudentId == null) return RedirectToAction("Login", "Home");
 
             int studentId = (int)sessionStudentId;
-            Student student = db.Students.Find(studentId);
+            User student = db.Users.Find(studentId);
             if (student == null) return RedirectToAction("NotFound", "Error");
 
-            StudentEditViewModel studentEdit = new StudentEditViewModel();
+            UserEditViewModel studentEdit = new UserEditViewModel();
             studentEdit.FirstName = student.FirstName;
             studentEdit.LastName = student.LastName;
             studentEdit.Email = student.Email;
@@ -53,15 +53,15 @@ namespace CourseHub.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(StudentEditViewModel studentEdit, HttpPostedFileBase UploadedImage)
+        public ActionResult Edit(UserEditViewModel studentEdit, HttpPostedFileBase UploadedImage)
         {
             if (!ModelState.IsValid) return View(studentEdit);
 
-            object sessionStudentId = Session["StudentId"];
+            object sessionStudentId = Session["UserId"];
             if (sessionStudentId == null) return RedirectToAction("Login", "Home");
 
             int studentId = (int)sessionStudentId;
-            Student student = db.Students.Find(studentId);
+            User student = db.Users.Find(studentId);
             if (student == null) return RedirectToAction("NotFound", "Error");
 
             student.FirstName = studentEdit.FirstName;
@@ -76,14 +76,14 @@ namespace CourseHub.Controllers
                     return View(studentEdit);
                 }
 
-                string imageName = Utilities.Files.SaveUploadedImage(UploadedImage, Server);
-                string webPath = Constants.ImagePathStudents + imageName;
+                string imageName = Utilities.Files.SaveUploadedImage(UploadedImage, Constants.ImagePathUsers, Server);
+                string webPath = Constants.ImagePathUsers + imageName;
 
                 if (student.ProfileImageName != null)
-                    Utilities.Files.DeleteImage(Constants.ImagePathStudents + student.ProfileImageName, Server);
+                    Utilities.Files.DeleteImage(Constants.ImagePathUsers + student.ProfileImageName, Server);
 
                 student.ProfileImageName = imageName;
-                Session["StudentProfileImage"] = imageName; 
+                Session["ProfileImage"] = imageName; 
             }
 
             db.SaveChanges();

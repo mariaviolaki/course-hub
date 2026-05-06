@@ -2,7 +2,7 @@
 using System.Data.Entity;
 using CourseHub.Models.Courses;
 using CourseHub.Models.StudentCourses;
-using CourseHub.Models.Students;
+using CourseHub.Models.Users;
 
 namespace CourseHub.Data
 {
@@ -10,7 +10,7 @@ namespace CourseHub.Data
     {
         public CourseHubContext() : base("CourseHubContext") { }
 
-        public DbSet<Student> Students { get; set; }
+        public DbSet<User> Users { get; set; }
         public DbSet<Course> Courses { get; set; }
         public DbSet<StudentCourse> StudentCourses { get; set; }
 
@@ -19,15 +19,24 @@ namespace CourseHub.Data
         {
             modelBuilder.Entity<Course>().Property(c => c.Rating).HasPrecision(2, 1);
 
+            /* Configure Many-to-Many relationship between instructors and courses */
+
+            modelBuilder.Entity<Course>()
+                .HasRequired(c => c.Instructor)
+                .WithMany(u => u.CreatedCourses)
+                .HasForeignKey(c => c.InstructorId)
+                .WillCascadeOnDelete(false);
+
             /* Configure Many-to-Many relationship between students and courses */
 
             modelBuilder.Entity<StudentCourse>()
-                .HasKey(sc => new { sc.StudentId, sc.CourseId });
+                .HasKey(sc => new { sc.UserId, sc.CourseId });
 
             modelBuilder.Entity<StudentCourse>()
-                .HasRequired(sc => sc.Student)
-                .WithMany(s => s.StudentCourses)
-                .HasForeignKey(sc => sc.StudentId);
+                .HasRequired(sc => sc.User)
+                .WithMany(u => u.StudentCourses)
+                .HasForeignKey(sc => sc.UserId)
+                .WillCascadeOnDelete(false);
 
             modelBuilder.Entity<StudentCourse>()
                 .HasRequired(sc => sc.Course)
@@ -38,3 +47,4 @@ namespace CourseHub.Data
         }
     }
 }
+

@@ -31,7 +31,7 @@
                             <p class="m-0 p-0 mt-2 text-muted text-uppercase small">Released: <span class="fw-semibold">@course.CreatedAt.ToString("dd MMM yyyy")</span></p>
                         </div>
                         <div class="mt-4 mb-1 col-lg-4 col-xl-3 col-12 d-flex flex-column">
-                            @if (Session["StudentId"] == null)
+                            @if (Session["UserId"] == null)
                             {
                                 <a href="@Url.LowerAction("Login", "Home")" class="mt-auto btn btn-dark">Log In to Access</a>
                             }

@@ -1,4 +1,4 @@
-﻿@model CourseHub.Models.Students.StudentProfileViewModel
+﻿@model CourseHub.Models.Users.UserProfileViewModel
 @using CourseHub.Utilities
 
 @{
@@ -10,9 +10,9 @@
         <div class="col-3 shadow-sm p-4" style="min-width:300px">
             <div class="d-flex justify-content-around mb-4">
                 @{
-                    string profileImagePath = Session["StudentProfileImage"] == null
+                    string profileImagePath = Session["ProfileImage"] == null
                         ? $"{Constants.ImagePathRoot}UserImageRound.png"
-                        : $"{Constants.ImagePathStudents}{Session["StudentProfileImage"]}";
+                        : $"{Constants.ImagePathUsers}{Session["ProfileImage"]}";
                 }
                 <img src=@Url.Content(profileImagePath)
                      class="rounded-circle" style=" width:150px; height:150px; object-fit:cover" />
@@ -28,10 +28,13 @@
                 <img src="@Url.Content($"{Constants.ImagePathIcons}GearImage.png")" class="me-1 mb-1" style="width:20px; height:20px;" />
                 <span class="fw-semibold">Edit Account</span>
             </a>
+            <a class="btn btn-dark pe-3 mt-4 text-decoration-none" href="@Url.LowerAction("NewCourse", "Courses")">
+                <span class="fw-semibold">Create New Course</span>
+            </a>
         </div>
         <div class="col-lg-8 col-12 mt-5 pt-5" style="min-width:350px">
             <div class="d-flex justify-content-around">
-                @Html.Partial("_CourseList", Model.Courses)
+                @Html.Partial("_CourseList", Model.StudentCourses)
             </div>
         </div>
     </div>

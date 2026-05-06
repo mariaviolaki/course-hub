@@ -21,41 +21,45 @@
 
     <div class="container my-5">
 
-        <div class="row py-4">
-            <h3 class="fw-normal">Top Rated Courses</h3>
-        </div>
-
-        <div class="row pb-5" style="overflow: hidden; display: flex; flex-direction: row; justify-content: space-between">
-
-            <div class="justify-content-start align-items-center" style="width: 70px; height: auto; display: flex;">
-                <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto;" onclick="scrollCourses(-1)" />
+        @if (Model.Count > 0)
+        {
+            <div class="row py-4">
+                <h3 class="fw-normal">Top Rated Courses</h3>
             </div>
 
-            <div id="course-track" style="display: flex; flex-direction: row; flex: 1; justify-content: center">
-                @foreach (CourseSummaryViewModel course in Model)
-                {
-                    string imagePath = string.IsNullOrWhiteSpace(course.ImageName)
-                        ? $"{Constants.ImagePathRoot}DefaultImage.jpg"
-                        : $"{Constants.ImagePathCourses}{course.ImageName}";
+            <div class="row pb-5" style="overflow: hidden; display: flex; flex-direction: row; justify-content: space-between">
 
-                    <div class="course-card" style="display: flex; flex: 0 0 320px; padding: 0 10px">
-                        <div class="bg-image p-5 rounded" style="background-image: url('@Url.Content(imagePath)');">
-                            <div class="bg-dimmer"></div>
-                            <div class="bg-image-content text-white fs-5" style="height: 80px">
-                                <p class="m-0 p-0 fw-semibold">@course.Name</p>
-                                <div style="flex-grow: 1;"></div>
-                                <p class="m-0 p-0">Level: @course.Level.ToString()</p>
+                <div class="justify-content-start align-items-center" style="width: 70px; height: auto; display: flex;">
+                    <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto;" onclick="scrollCourses(-1)" />
+                </div>
+
+                <div id="course-track" style="display: flex; flex-direction: row; flex: 1; justify-content: center">
+                    @foreach (CourseSummaryViewModel course in Model)
+                    {
+                        string imagePath = string.IsNullOrWhiteSpace(course.ImageName)
+                            ? $"{Constants.ImagePathRoot}DefaultImage.jpg"
+                            : $"{Constants.ImagePathCourses}{course.ImageName}";
+
+                        <div class="course-card" style="display: flex; flex: 0 0 320px; padding: 0 10px">
+                            <div class="bg-image p-5 rounded" style="background-image: url('@Url.Content(imagePath)');">
+                                <div class="bg-dimmer"></div>
+                                <div class="bg-image-content text-white fs-5" style="height: 80px">
+                                    <p class="m-0 p-0 fw-semibold">@course.Name</p>
+                                    <div style="flex-grow: 1;"></div>
+                                    <p class="m-0 p-0">Level: @course.Level.ToString()</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                }
-            </div>
+                    }
+                </div>
 
-            <div class="d-flex align-items-center justify-content-end" style="width: 70px; height: auto; display: flex;">
-                <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto; transform: scaleX(-1)" onclick="scrollCourses(1)" />
-            </div>
+                <div class="d-flex align-items-center justify-content-end" style="width: 70px; height: auto; display: flex;">
+                    <img src="@Url.Content(Constants.ImagePathIcons + "ArrowLeft.png")" style="cursor: pointer; width: 50px; height: auto; transform: scaleX(-1)" onclick="scrollCourses(1)" />
+                </div>
 
-        </div>
+            </div>
+        }
+
     </div>
 
 </main>
@@ -66,27 +70,33 @@
     let courseIndex = 0;
 
     const courseTrack = document.getElementById("course-track");
-    let courseCards = Array.from(courseTrack.children);
+    let courseCards = courseTrack ? Array.from(courseTrack.children) : [];
 
-    for (let i = @Model.Count - 1; i > visibleCourses; i--)
+    function initCourseTrack()
     {
-        const clone = courseCards[i].cloneNode(true);
-        courseTrack.insertBefore(clone, courseTrack.firstChild);
+        if (@Model.Count <= 0)) return;
+
+        for (let i = @Model.Count - 1; i > visibleCourses; i--)
+        {
+            const clone = courseCards[i].cloneNode(true);
+            courseTrack.insertBefore(clone, courseTrack.firstChild);
+        }
+
+        for (let i = 0; i < visibleCourses; i++)
+        {
+            const clone = courseCards[i].cloneNode(true);
+            courseTrack.appendChild(clone);
+        }
+
+        courseCards = Array.from(courseTrack.children);
+        courseIndex = visibleCourses - 1;
+        showVisibleCourses();
     }
 
-    for (let i = 0; i < visibleCourses; i++)
-    {
-        const clone = courseCards[i].cloneNode(true);
-        courseTrack.appendChild(clone);
-    }
-
-    courseCards = Array.from(courseTrack.children);
-    courseIndex = visibleCourses - 1;
-    showVisibleCourses();
-
-    
     function resizeCourseContainer()
     {
+        if (@Model.Count <= 0)) return;
+
         const width = window.innerWidth;
 
         if (width <= 800) visibleCourses = maxVisibleCourses - 2;
@@ -99,6 +109,8 @@
 
     function scrollCourses(direction)
     {
+        if (@Model.Count <= 0)) return;
+
         const maxIndex = 2 * maxVisibleCourses - visibleCourses + 1;
 
         courseIndex += direction;
@@ -113,6 +125,8 @@
 
     function showVisibleCourses()
     {
+        if (@Model.Count <= 0)) return;
+
         for (let i = 0; i < courseCards.length; i++)
         {
             const element = courseCards[i];

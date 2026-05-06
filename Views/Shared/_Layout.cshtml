@@ -28,7 +28,7 @@
 
                 <ul class="navbar-nav">
                     @{
-                        if (Session["StudentId"] != null)
+                        if (Session["UserId"] != null)
                         {
                             if (currentController == "profile" && currentAction == "profile")
                             {
@@ -43,14 +43,14 @@
                             }
                             else
                             {
-                                string profileImagePath = Session["StudentProfileImage"] == null
+                                string profileImagePath = Session["ProfileImage"] == null
                                     ? $"{Constants.ImagePathRoot}DefaultImage.jpg"
-                                    : $"{Constants.ImagePathStudents}{Session["StudentProfileImage"]}";
+                                    : $"{Constants.ImagePathUsers}{Session["ProfileImage"]}";
 
                                 <li class="position-relative text-light btn btn-dark rounded-0 p-0 m-0">
                                     <a id="studentDropdown" href="#" data-bs-toggle="dropdown" data-bs-display="static" class="d-flex d align-items-center text-light text-decoration-none py-3 px-3">
                                         <img src=@Url.Content(profileImagePath) class="rounded-circle" style="width:25px;height:25px" />
-                                        <p class="m-0 p-0 ps-2 nav-link text-light">@Session["StudentUsername"]</p>
+                                        <p class="m-0 p-0 ps-2 nav-link text-light">@Session["Username"]</p>
                                         <img id="studentDropdownToggle"
                                              src="@Url.Content($"{Constants.ImagePathIcons}WhiteTriangle.png")"
                                              class="mt-1 ms-3"

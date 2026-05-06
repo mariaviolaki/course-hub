@@ -4,11 +4,12 @@ namespace CourseHub.Models.Courses
 {
     public class CourseMainViewModel
     {
-        public int Id { get; set; }
+        public int CourseId { get; set; }
         public string Name { get; set; }
-        public CourseCategory Category { get; set; }
-        public CourseLevel Level { get; set; }
-        public decimal Price { get; set; }
-        public DateTime CreatedAt { get; set; }
+        public string Description { get; set; }
+        public string InstructorFirstName { get; set; }
+        public string InstructorLastName { get; set; }
+        public string StudentUsername { get; set; }
+        public string ImageName { get; set; }
     }
 }
