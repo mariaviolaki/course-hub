@@ -1,0 +1,34 @@
+﻿@model CourseHub.Models.Courses.CoursePreviewLargeViewModel
+@using CourseHub.Models.Courses
+@using CourseHub.Utilities
+
+<div class="bg-light shadow-sm rounded-1 my-4 p-3">
+    <p class="m-0 p-0 fs-5 mb-3">@Model.Name</p>
+    <div class="row">
+        <div class="col-auto col-md-4 col-lg-2">
+            @{
+                string imagePath = Model.ImageName == null
+                    ? "~/Content/Images/DefaultImage.jpg"
+                    : $"{Constants.ImagePathCourses}{Model.ImageName}";
+            }
+
+            <img src=@Url.Content(imagePath) class="w-100 h-auto" />
+        </div>
+        <div class="mt-2 col d-flex flex-column">
+            <p class="m-0 p-0">Difficulty: <span class="fw-semibold">@Model.Level</span></p>
+            <p class="m-0 p-0 pt-1">Price: <span class="fw-semibold">@Model.Price.ToString("C2")</span></p>
+            <div class="flex-grow-1"></div>
+            <p class="m-0 p-0 mt-2 text-muted text-uppercase small">Released: <span class="fw-semibold">@Model.CreatedAt.ToString("dd MMM yyyy")</span></p>
+        </div>
+        <div class="mt-4 mb-1 col-lg-4 col-xl-3 col-12 d-flex flex-column">
+            @if (Session["UserId"] == null)
+            {
+                <a href="@Url.LowerAction("Login", "Home")" class="mt-auto btn btn-dark">Log In to Access</a>
+            }
+            else
+            {
+                <a href="@Url.LowerAction("Course", "Courses", new { id = Model.Id })" class="mt-auto btn btn-dark">Go To Course</a>
+            }
+        </div>
+    </div>
+</div>

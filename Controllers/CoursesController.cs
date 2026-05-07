@@ -25,10 +25,21 @@ namespace CourseHub.Controllers
             //db.StudentCourses.RemoveRange(db.StudentCourses);
             //db.SaveChanges();
 
-            List<Course> courseList = db.Courses.OrderByDescending(c => c.CreatedAt).ToList();
-            ViewBag.MaxPrice = CourseConstants.MaxPrice;
+        CourseListViewModel viewModel = new CourseListViewModel();
+            viewModel.StudentCourses = db.Courses
+                .Select(c => new CoursePreviewLargeViewModel()
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    ImageName = c.ImageName,
+                    Level = c.Level,
+                    Price = c.Price,
+                    CreatedAt = c.CreatedAt
+                })
+                .OrderByDescending(c => c.CreatedAt)
+                .ToList();
 
-            return View(courseList);
+            return View(viewModel);
         }
 
         public ActionResult MainFiltered(string categories, string levels, decimal? maxPrice)
@@ -44,14 +55,27 @@ namespace CourseHub.Controllers
             if (maxPrice.HasValue && maxPrice.Value < CourseConstants.MaxPrice)
                 query = query.Where(c => c.Price <= maxPrice.Value);
 
-            List<Course> filteredCourses = query.OrderByDescending(c => c.CreatedAt).ToList();
-            ViewBag.MaxPrice = CourseConstants.MaxPrice;
+            CourseListViewModel viewModel = new CourseListViewModel();
+            viewModel.StudentCourses = query
+                .Select(c => new CoursePreviewLargeViewModel()
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    ImageName = c.ImageName,
+                    Level = c.Level,
+                    Price = c.Price,
+                    CreatedAt = c.CreatedAt
+                })
+                .OrderByDescending(c => c.CreatedAt)
+                .ToList();
 
-            return PartialView("_CourseList", filteredCourses);
+            return PartialView("_CourseList", viewModel);
         }
 
-        public ActionResult Course(int id)
+        public ActionResult Course(int? id)
         {
+            if (!id.HasValue) return MethodExtensions.RedirectToLowerAction(this, "Courses");
+
             object sessionUserId = Session["UserId"];
 
             Course course = db.Courses.Include("Instructor").FirstOrDefault(c => c.Id == id);
@@ -68,6 +92,7 @@ namespace CourseHub.Controllers
 
             CourseMainViewModel viewModel = new CourseMainViewModel();
             viewModel.CourseId = course.Id;
+            viewModel.InstructorId = course.InstructorId;
             viewModel.Name = course.Name;
             viewModel.Description = course.Description;
             viewModel.ImageName = course.ImageName;

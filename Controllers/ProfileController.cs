@@ -1,7 +1,9 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using CourseHub.Data;
+using CourseHub.Models.Courses;
 using CourseHub.Models.Users;
 using CourseHub.Utilities;
 
@@ -17,17 +19,45 @@ namespace CourseHub.Controllers
             object sessionUserId = Session["UserId"];
             if (sessionUserId == null) return RedirectToAction("Login", "Home");
 
-            User student = db.Users.Include("StudentCourses.Course").FirstOrDefault(s => s.Id == (int)sessionUserId);
-            if (student == null) return RedirectToAction("NotFound", "Error");
+            User user = db.Users
+                .Include("StudentCourses.Course")
+                .Include("CreatedCourses")
+                .FirstOrDefault(s => s.Id == (int)sessionUserId);
+
+            if (user == null) return RedirectToAction("NotFound", "Error");
+
+            CourseListViewModel coursesViewModel = new CourseListViewModel();
+            coursesViewModel.StudentCourses = user.StudentCourses
+                .Select(sc => new CoursePreviewLargeViewModel()
+                {
+                    Id = sc.Course.Id,
+                    Name = sc.Course.Name,
+                    ImageName = sc.Course.ImageName,
+                    Level = sc.Course.Level,
+                    Price = sc.Course.Price,
+                    CreatedAt = sc.Course.CreatedAt
+                })
+                .ToList();
+            coursesViewModel.InstructorCourses = user.CreatedCourses
+                .Select(c => new CoursePreviewLargeViewModel()
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    ImageName = c.ImageName,
+                    Level = c.Level,
+                    Price = c.Price,
+                    CreatedAt = c.CreatedAt
+                })
+                .ToList();
 
             UserProfileViewModel studentProfile = new UserProfileViewModel();
-            studentProfile.Id = student.Id;
-            studentProfile.FirstName = student.FirstName;
-            studentProfile.LastName = student.LastName;
-            studentProfile.Email = student.Email;
-            studentProfile.Username = student.Username;
-            studentProfile.SignupDate = student.SignupDate;
-            studentProfile.StudentCourses = student.StudentCourses.Select(sc => sc.Course).ToList();
+            studentProfile.Id = user.Id;
+            studentProfile.FirstName = user.FirstName;
+            studentProfile.LastName = user.LastName;
+            studentProfile.Email = user.Email;
+            studentProfile.Username = user.Username;
+            studentProfile.SignupDate = user.SignupDate;
+            studentProfile.Courses = coursesViewModel;
 
             return View(studentProfile);
         }

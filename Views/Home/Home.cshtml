@@ -1,4 +1,4 @@
-﻿@model List<CourseHub.Models.Courses.CourseSummaryViewModel>
+﻿@model List<CourseHub.Models.Courses.CoursePreviewSmallViewModel>
 @using CourseHub.Utilities
 @using CourseHub.Models.Courses
 
@@ -34,7 +34,7 @@
                 </div>
 
                 <div id="course-track" style="display: flex; flex-direction: row; flex: 1; justify-content: center">
-                    @foreach (CourseSummaryViewModel course in Model)
+                    @foreach (CoursePreviewSmallViewModel course in Model)
                     {
                         string imagePath = string.IsNullOrWhiteSpace(course.ImageName)
                             ? $"{Constants.ImagePathRoot}DefaultImage.jpg"

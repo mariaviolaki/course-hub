@@ -195,8 +195,10 @@
     <Compile Include="Models\Courses\Course.cs" />
     <Compile Include="Models\Courses\CourseConstants.cs" />
     <Compile Include="Models\Courses\CourseEnums.cs" />
+    <Compile Include="Models\Courses\CourseListViewModel.cs" />
     <Compile Include="Models\Courses\CourseMainViewModel.cs" />
-    <Compile Include="Models\Courses\CourseSummaryViewModel.cs" />
+    <Compile Include="Models\Courses\CoursePreviewLargeViewModel.cs" />
+    <Compile Include="Models\Courses\CoursePreviewSmallViewModel.cs" />
     <Compile Include="Models\Courses\NewCourseViewModel.cs" />
     <Compile Include="Models\Users\User.cs" />
     <Compile Include="Models\StudentCourses\StudentCourse.cs" />
@@ -274,6 +276,7 @@
     <Content Include="Views\Shared\_CourseList.cshtml" />
     <Content Include="Views\Courses\Course.cshtml" />
     <Content Include="Views\Courses\NewCourse.cshtml" />
+    <Content Include="Views\Shared\_CoursePreviewLarge.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

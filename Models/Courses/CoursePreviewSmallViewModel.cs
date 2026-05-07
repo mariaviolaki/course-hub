@@ -5,7 +5,7 @@ using System.Web;
 
 namespace CourseHub.Models.Courses
 {
-    public class CourseSummaryViewModel
+    public class CoursePreviewSmallViewModel
     {
         public string Name { get; set; }
         public CourseLevel Level { get; set; }

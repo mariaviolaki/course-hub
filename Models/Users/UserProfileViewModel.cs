@@ -22,8 +22,6 @@ namespace CourseHub.Models.Users
         [Display(Name = "Joined At")]
         public DateTime SignupDate { get; set; }
 
-        public List<Course> StudentCourses { get; set; }
-
-        public List<Course> InstructorCourses { get; set; }
+        public CourseListViewModel Courses { get; set; }
     }
 }

@@ -15,8 +15,8 @@ namespace CourseHub.Controllers
 
         public ActionResult Home()
         {
-            List<CourseSummaryViewModel> courses = db.Courses
-                .Select(c => new CourseSummaryViewModel() { Name = c.Name, Level = c.Level, ImageName = c.ImageName })
+            List<CoursePreviewSmallViewModel> courses = db.Courses
+                .Select(c => new CoursePreviewSmallViewModel() { Name = c.Name, Level = c.Level, ImageName = c.ImageName })
                 .Where(c => c.ImageName != null && c.ImageName != "")
                 .Take(5)
                 .ToList();
