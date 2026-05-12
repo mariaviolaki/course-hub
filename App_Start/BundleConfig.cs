@@ -23,6 +23,7 @@ namespace CourseHub
                       "~/Scripts/bootstrap.bundle.js"));
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
+                      "~/Content/BootstrapIcons/bootstrap-icons.css",
                       "~/Content/bootstrap.css",
                       "~/Content/Site.css"));
         }

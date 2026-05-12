@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -119,6 +120,37 @@ namespace CourseHub.Controllers
             db.SaveChanges();
 
             return this.RedirectToLowerRoute("ProfileMain");
+        }
+
+        [HttpGet]
+        public JsonResult GetStudent(int courseId, string query)
+        {
+            query = query.Trim().TrimStart('@');
+
+            var userResponse = db.Users
+                .Where(u => query == u.Username || query == u.Email)
+                .Select(u =>
+                new
+                {
+                    status = db.StudentCourses.Any(sc => sc.UserId == u.Id && sc.CourseId == courseId)
+                        ? GetStudentStatus.AlreadyEnrolled
+                        : GetStudentStatus.OK,
+                    user = new UserPreviewViewModel()
+                    {
+                        Id = u.Id,
+                        Username = u.Username,
+                        Email = u.Email,
+                        FirstName = u.FirstName,
+                        LastName = u.LastName,
+                        ProfileImageName = u.ProfileImageName
+                    }
+                })
+                .FirstOrDefault();
+
+            if (userResponse == null)
+                userResponse = new { status = GetStudentStatus.NotFound, user = (UserPreviewViewModel)null };
+
+            return Json(userResponse, JsonRequestBehavior.AllowGet);
         }
     }
 }

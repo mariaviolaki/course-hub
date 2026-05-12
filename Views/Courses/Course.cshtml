@@ -1,5 +1,6 @@
 ﻿@model CourseHub.Models.Courses.CourseMainViewModel
 @using CourseHub.Utilities
+@using CourseHub.Models.Users
 
 @{
     ViewBag.Title = @Model.Name;
@@ -15,7 +16,7 @@
             <div class="row d-flex justify-content-between align-items-start flex-column flex-lg-row justify-content-lg-between align-items-lg-end">
                 <div class="col-12 col-lg-8">
                     <img src="@Url.Content(Constants.ImagePathCourses + Model.ImageName)"
-                         class="rounded mx-0" style="object-fit: cover; object-position: center; width: 100%; height: auto;" />
+                         class="rounded mx-0" style="object-fit: cover; object-position: center; width: 100%; max-width: 500px; height: auto;" />
                     <p class="m-0 mt-3 p-0 align-text-bottom">
                         <span class="text-dark text-uppercase fw-semibold">Instructor: </span>
                         <span class="text-muted fw-normal">@Model.InstructorFirstName @Model.InstructorLastName</span>
@@ -37,7 +38,164 @@
                     }
                 </div>
             </div>
-            
+
+            @if (Model.Students != null)
+            {
+                <div class="d-flex justify-content-between align-items-center mt-5 mb-4" style="height: 70px;">
+                    <h3 class="fw-normal p-0 m-0">Students</h3>
+                    <button id="addStudentButton" class="btn btn-dark d-flex flex-row align-items-center px-3 py-2">
+                        <img src="@Url.Content($"{Constants.ImagePathIcons}GearImage.png")" style="width: 20px; height: 20px;" />
+                        <span class="ms-2 fw-semibold">Add Student</span>
+                    </button>
+
+                    <div id="studentSearchFieldRoot" class="position-relative d-none">
+                        <i class="bi bi-search position-absolute"
+                           style="left: 12px; top: 50%; transform: translateY(-50%);"></i>
+                        <input id="studentSearchField" class="form-control ps-5" />
+                    </div>
+                </div>
+
+                <div id="courseStudentModal" class="modal fade">
+                    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+                        <form id="addStudentForm" class="modal-content" method="post" action="@Url.Action("EnrollStudent", "Courses", new { courseId = Model.CourseId })">
+                            @Html.AntiForgeryToken()
+
+                            <div class="modal-body">
+                                <div class="d-flex flex-row justify-content-start align-items-center mb-4">
+                                    <img id="addStudentImage" class="rounded-circle me-3" style="height: 50px; width: 50px; object-fit: cover;" />
+                                    <h3>Student Info</h3>
+                                </div>
+                                <p id="addStudentName" class="m-0 p-0 fw-semibold">Lala Lalala</p>
+                                <p class="m-0 p-0"><span class="text-uppercase text-muted small">Username: </span>@@<span id="addStudentUsername">Lala Lalala</span></p>
+                                <p class="m-0 p-0"><span class="text-uppercase text-muted small">Email: </span><span id="addStudentEmail">lala@alala.com</span></p>
+                                <input id="addStudentId" name="studentId" type="hidden" />
+                            </div>
+                            <div class="modal-footer d-flex flex-row justify-content-between mt-2">
+                                <button class="btn btn-outline-dark" data-bs-dismiss="modal">Cancel</button>
+                                <button class="btn btn-dark">Add Student</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+
+                    @foreach (UserPreviewViewModel student in Model.Students)
+                    {
+                        <div class="d-flex justify-content-start align-items-center bg-light rounded m-0 py-2 px-3"
+                             style="width: 250px; height: 70px; border: 1px solid black;">
+
+                            @{
+                                string imagePath = student.ProfileImageName == null
+                                    ? $"{Constants.ImagePathRoot}UserImage.png"
+                                    : $"{Constants.ImagePathUsers}{student.ProfileImageName}";
+                            }
+                            <img src="@Url.Content(imagePath)" class="rounded-circle me-3" style="height: 46px; width: 46px; object-fit: cover;" />
+
+                            <div class="d-flex flex-column justify-content-start align-items-start">
+                                <h6 class="m-0 p-0 text-start">@@@student.Username</h6>
+                                <p class="m-0 p-0 text-start">@student.FirstName @student.LastName</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div id="toastRoot" class="toast-container position-fixed bottom-0 start-0 p-3">
+                    <div id="messageToast" class="toast text-bg-dark">
+                        <div id="toastText" class="toast-body"></div>
+                    </div>
+                </div>
+             }
         </div>
     </div>
 </div>
+
+<script>
+    const addStudentButton = document.getElementById("addStudentButton");
+    const studentSearchFieldRoot = document.getElementById("studentSearchFieldRoot");
+    const studentSearchField = document.getElementById("studentSearchField");
+    const courseStudentModal = document.getElementById("courseStudentModal");
+    const addStudentName = document.getElementById("addStudentName");
+    const addStudentUsername = document.getElementById("addStudentUsername");
+    const addStudentEmail = document.getElementById("addStudentEmail");
+    const addStudentId = document.getElementById("addStudentId");
+    const addStudentImage = document.getElementById("addStudentImage");
+
+    addStudentButton?.addEventListener("click", showStudentSearchField);
+    studentSearchField?.addEventListener("blur", showAddStudentButton);
+    studentSearchField?.addEventListener("keydown", showStudentModal);
+
+    function showStudentSearchField()
+    {
+        addStudentButton.classList.remove("d-flex");
+        addStudentButton.classList.add("d-none");
+        studentSearchFieldRoot.classList.remove("d-none");
+        studentSearchFieldRoot.classList.add("d-block");
+
+        studentSearchField.focus();
+    }
+
+    function showAddStudentButton()
+    {
+        studentSearchFieldRoot.classList.remove("d-block");
+        studentSearchFieldRoot.classList.add("d-none");
+        addStudentButton.classList.remove("d-none");
+        addStudentButton.classList.add("d-flex");
+    }
+
+    async function showStudentModal(event)
+    {
+        if (event.key !== "Enter") return;
+
+        const query = studentSearchField.value;
+
+        event.preventDefault();
+        studentSearchField.value = "";
+
+        const response = await fetch(`@Url.Action("GetStudent", "Profile")?courseId=@Model.CourseId&query=${encodeURIComponent(query)}`);
+        const userResponse = await response.json();
+
+        const { user, status } = userResponse;
+
+        if (status === @((int)GetStudentStatus.NotFound))
+        {
+            showMessageToast("This user doesn't exist.");
+            return;
+        }
+        else if (status === @((int)GetStudentStatus.AlreadyEnrolled))
+        {
+            showMessageToast("This user is already enrolled in the course.");
+            return;
+        }
+
+        addStudentName.innerText = `${user.FirstName} ${user.LastName}`;
+        addStudentUsername.innerText = user.Username;
+        addStudentEmail.innerText = user.Email;
+        addStudentId.value = user.Id;
+
+        const imagePath = user.ProfileImageName
+            ? `${"@Constants.ImagePathUsers"}${user.ProfileImageName}`
+            : `${"@Constants.ImagePathRoot"}DefaultImage.jpg`;
+        addStudentImage.src = imagePath;
+
+        const modal = new bootstrap.Modal(courseStudentModal);
+        modal.show();
+    }
+
+    //window.addEventListener("load", () => {
+    //    addStudentButton = document.getElementById("addStudentButton");
+    //    studentSearchFieldRoot = document.getElementById("studentSearchFieldRoot");
+    //    studentSearchField = document.getElementById("studentSearchField");
+    //    courseStudentModal = document.getElementById("courseStudentModal");
+    //    addStudentName = document.getElementById("addStudentName");
+    //    addStudentUsername = document.getElementById("addStudentUsername");
+    //    addStudentEmail = document.getElementById("addStudentEmail");
+    //    addStudentId = document.getElementById("addStudentId");
+    //    addStudentImage = document.getElementById("addStudentImage");
+        
+    //    addStudentButton?.addEventListener("click", showStudentSearchField);
+    //    studentSearchField?.addEventListener("blur", showAddStudentButton);
+    //    studentSearchField?.addEventListener("keydown", showStudentModal);
+    //});
+
+</script>

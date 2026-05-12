@@ -76,16 +76,16 @@ namespace CourseHub.Controllers
         {
             if (!id.HasValue) return MethodExtensions.RedirectToLowerAction(this, "Courses");
 
-            object sessionUserId = Session["UserId"];
+            int userId = Session["UserId"] == null ? 0 : (int)Session["UserId"];
 
             Course course = db.Courses.Include("Instructor").FirstOrDefault(c => c.Id == id);
             if (course == null) return RedirectToAction("NotFound", "Error");
 
             User student = null;
-            if (sessionUserId != null)
+            if (userId != 0)
             {
                 student = db.StudentCourses
-                    .Where(sc => sc.CourseId == id && sc.UserId == (int)sessionUserId)
+                    .Where(sc => sc.CourseId == id && sc.UserId == userId)
                     .Select(sc => sc.User)
                     .FirstOrDefault();
             }
@@ -99,6 +99,17 @@ namespace CourseHub.Controllers
             viewModel.InstructorFirstName = course.Instructor.FirstName;
             viewModel.InstructorLastName = course.Instructor.LastName;
             viewModel.StudentUsername = student?.Username;
+
+            if (userId == course.InstructorId)
+            {
+                viewModel.Students = db.StudentCourses
+                    .Where(sc => sc.CourseId == id)
+                    .Select(sc =>
+                        new UserPreviewViewModel() {
+                            Id = sc.User.Id, Username = sc.User.Username, FirstName = sc.User.FirstName, LastName = sc.User.LastName, ProfileImageName = sc.User.ProfileImageName
+                        })
+                    .ToList();
+            }
 
             return View(viewModel);
         }
@@ -178,6 +189,19 @@ namespace CourseHub.Controllers
             db.SaveChanges();
 
             return MethodExtensions.RedirectToLowerRoute(this, "ProfileMain");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult EnrollStudent(int courseId, int studentId)
+        {
+            if (!db.StudentCourses.Any(sc => sc.CourseId == courseId && sc.UserId == studentId))
+            {
+                db.StudentCourses.Add(new StudentCourse() { CourseId = courseId, UserId = studentId });
+                db.SaveChanges();
+            }
+           
+            return MethodExtensions.RedirectToLowerAction(this, "Course", "Courses", new { id = courseId });
         }
     }
 }

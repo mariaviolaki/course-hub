@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using CourseHub.Models.Users;
 
 namespace CourseHub.Models.Courses
 {
@@ -12,5 +14,6 @@ namespace CourseHub.Models.Courses
         public string InstructorLastName { get; set; }
         public string StudentUsername { get; set; }
         public string ImageName { get; set; }
+        public List<UserPreviewViewModel> Students { get; set; }
     }
 }
