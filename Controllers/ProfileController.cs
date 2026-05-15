@@ -123,12 +123,10 @@ namespace CourseHub.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetStudent(int courseId, string query)
+        public JsonResult GetStudent(int courseId, int userId)
         {
-            query = query.Trim().TrimStart('@');
-
             var userResponse = db.Users
-                .Where(u => query == u.Username || query == u.Email)
+                .Where(u => userId == u.Id)
                 .Select(u =>
                 new
                 {
@@ -151,6 +149,55 @@ namespace CourseHub.Controllers
                 userResponse = new { status = GetStudentStatus.NotFound, user = (UserPreviewViewModel)null };
 
             return Json(userResponse, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        public JsonResult GetUserList(int pageIndex)
+        {
+            List<UserPreviewViewModel> users = db.Users
+                .Select(u =>
+                    new UserPreviewViewModel()
+                    {
+                        Id = u.Id,
+                        Username = u.Username,
+                        FirstName = u.FirstName,
+                        LastName = u.LastName,
+                        ProfileImageName = u.ProfileImageName
+                    })
+                .OrderBy(u => u.LastName)
+                .Skip(pageIndex * UserConstants.UsersPerPage)
+                .Take(UserConstants.UsersPerPage)
+                .ToList();
+
+            return Json(users, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        public JsonResult GetFilteredUserList(string query, int pageIndex)
+        {
+            string[] args = query.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+
+            IOrderedQueryable<UserPreviewViewModel> usersQuery = db.Users
+                .Where(u => args.All(a => u.Username.Contains(a) || u.Email.Contains(a) || u.FirstName.Contains(a) || u.LastName.Contains(a)))
+                .Select(u =>
+                    new UserPreviewViewModel()
+                    {
+                        Id = u.Id,
+                        Username = u.Username,
+                        Email = u.Email,
+                        FirstName = u.FirstName,
+                        LastName = u.LastName,
+                        ProfileImageName = u.ProfileImageName
+                    })
+                .OrderBy(uvm => uvm.LastName);
+
+            int count = usersQuery.Count();
+            List<UserPreviewViewModel> users = usersQuery
+                .Skip(pageIndex * UserConstants.UsersPerPage)
+                .Take(UserConstants.UsersPerPage)
+                .ToList();
+
+            return Json(new { users, count }, JsonRequestBehavior.AllowGet);
         }
     }
 }

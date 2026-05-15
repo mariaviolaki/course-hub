@@ -102,11 +102,17 @@ namespace CourseHub.Controllers
 
             if (userId == course.InstructorId)
             {
+                viewModel.UserCount = db.Users.Count();
                 viewModel.Students = db.StudentCourses
                     .Where(sc => sc.CourseId == id)
                     .Select(sc =>
-                        new UserPreviewViewModel() {
-                            Id = sc.User.Id, Username = sc.User.Username, FirstName = sc.User.FirstName, LastName = sc.User.LastName, ProfileImageName = sc.User.ProfileImageName
+                        new UserPreviewViewModel()
+                        {
+                            Id = sc.User.Id,
+                            Username = sc.User.Username,
+                            FirstName = sc.User.FirstName,
+                            LastName = sc.User.LastName,
+                            ProfileImageName = sc.User.ProfileImageName
                         })
                     .ToList();
             }

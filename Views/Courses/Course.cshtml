@@ -41,19 +41,66 @@
 
             @if (Model.Students != null)
             {
-                <div class="d-flex justify-content-between align-items-center mt-5 mb-4" style="height: 70px;">
-                    <h3 class="fw-normal p-0 m-0">Students</h3>
-                    <button id="addStudentButton" class="btn btn-dark d-flex flex-row align-items-center px-3 py-2">
-                        <img src="@Url.Content($"{Constants.ImagePathIcons}GearImage.png")" style="width: 20px; height: 20px;" />
-                        <span class="ms-2 fw-semibold">Add Student</span>
-                    </button>
+                <div class="d-flex flex-wrap justify-content-between align-items-start my-5">
 
-                    <div id="studentSearchFieldRoot" class="position-relative d-none">
-                        <i class="bi bi-search position-absolute"
-                           style="left: 12px; top: 50%; transform: translateY(-50%);"></i>
-                        <input id="studentSearchField" class="form-control ps-5" />
+                    <div class="col-12 col-md-6 col-lg-7 col-xl-9 mb-5">
+                        <h3 class="fw-normal p-0 m-0 mb-4">Students</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+
+                            @foreach (UserPreviewViewModel student in Model.Students)
+                            {
+                                <div class="d-flex justify-content-start align-items-center bg-light rounded m-0 py-2 px-3"
+                                     style="width: 250px; height: 70px; border: 1px solid black;">
+
+                                    @{
+                                        string imagePath = student.ProfileImageName == null
+                                            ? $"{Constants.ImagePathRoot}UserImage.png"
+                                            : $"{Constants.ImagePathUsers}{student.ProfileImageName}";
+                                    }
+                                    <img src="@Url.Content(imagePath)" class="rounded-circle me-3" style="height: 46px; width: 46px; object-fit: cover;" />
+
+                                    <div class="d-flex flex-column justify-content-start align-items-start">
+                                        <h6 class="m-0 p-0 text-start">@@@student.Username</h6>
+                                        <p class="m-0 p-0 text-start">@student.FirstName @student.LastName</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
                     </div>
+
+                    <div class="col-12 col-md-6 col-lg-5 col-xl-3 bg-light p-3 pb-4 rounded" style="border: 1px solid black;">
+                        <h4 class="fw-normal p-0 m-0 mb-4">Add Students</h4>
+                        <div class="d-flex flex-row mb-3">
+                            <div id="studentSearchFieldRoot" class="position-relative w-100">
+                                <i class="bi bi-search position-absolute"
+                                   style="left: 12px; top: 50%; transform: translateY(-50%);"></i>
+                                <input id="studentSearchField" class="form-control ps-5" />
+                            </div>
+                            <button id="userListClearButton" class="btn btn-dark ms-3 d-none"><i class="bi bi-trash-fill"></i></button>
+                        </div>
+                        
+                        <div id="userList" class="list-group"></div>
+                        <template id="userListItemTemplate">
+                            <div class="userListItem bg-white py-1 px-2 list-group-item rounded-0" style="cursor: pointer;">
+                                <h6 class="userListFullName m-0 p-0 text-start fw-semibold"></h6>
+                                <div class="d-flex flex-row justify-content-start">
+                                    <i class="bi bi-at me-1"></i>
+                                    <span class="userListUsername text-break"></span>
+                                </div>
+                            </div>
+                        </template>
+                       
+                        <div class="mt-4 d-flex flex-row justify-content-center btn-group">
+                            <button id="userListFirst" class="btn btn-dark"><i class="bi bi-skip-start"></i></button>
+                            <button id="userListBack" class="btn btn-dark"><i class="bi bi-play" style="transform: scaleX(-1); display: inline-block;"></i></button>
+                            <button id="userListPage" class="btn btn-outline-dark" disabled></button>
+                            <button id="userListNext" class="btn btn-dark"><i class="bi bi-play"></i></button>
+                            <button id="userListLast" class="btn btn-dark"><i class="bi bi-skip-end"></i></button>
+                        </div>
+                    </div>
+       
                 </div>
+                                
 
                 <div id="courseStudentModal" class="modal fade">
                     <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
@@ -77,41 +124,12 @@
                         </form>
                     </div>
                 </div>
-
-                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-
-                    @foreach (UserPreviewViewModel student in Model.Students)
-                    {
-                        <div class="d-flex justify-content-start align-items-center bg-light rounded m-0 py-2 px-3"
-                             style="width: 250px; height: 70px; border: 1px solid black;">
-
-                            @{
-                                string imagePath = student.ProfileImageName == null
-                                    ? $"{Constants.ImagePathRoot}UserImage.png"
-                                    : $"{Constants.ImagePathUsers}{student.ProfileImageName}";
-                            }
-                            <img src="@Url.Content(imagePath)" class="rounded-circle me-3" style="height: 46px; width: 46px; object-fit: cover;" />
-
-                            <div class="d-flex flex-column justify-content-start align-items-start">
-                                <h6 class="m-0 p-0 text-start">@@@student.Username</h6>
-                                <p class="m-0 p-0 text-start">@student.FirstName @student.LastName</p>
-                            </div>
-                        </div>
-                    }
-                </div>
-
-                <div id="toastRoot" class="toast-container position-fixed bottom-0 start-0 p-3">
-                    <div id="messageToast" class="toast text-bg-dark">
-                        <div id="toastText" class="toast-body"></div>
-                    </div>
-                </div>
-             }
+            }
         </div>
     </div>
 </div>
 
 <script>
-    const addStudentButton = document.getElementById("addStudentButton");
     const studentSearchFieldRoot = document.getElementById("studentSearchFieldRoot");
     const studentSearchField = document.getElementById("studentSearchField");
     const courseStudentModal = document.getElementById("courseStudentModal");
@@ -120,51 +138,108 @@
     const addStudentEmail = document.getElementById("addStudentEmail");
     const addStudentId = document.getElementById("addStudentId");
     const addStudentImage = document.getElementById("addStudentImage");
+    const userList = document.getElementById("userList");
+    const userListClearButton = document.getElementById("userListClearButton");
+    const userListFirst = document.getElementById("userListFirst");
+    const userListBack = document.getElementById("userListBack");
+    const userListNext = document.getElementById("userListNext");
+    const userListLast = document.getElementById("userListLast");
+    const userListPage = document.getElementById("userListPage");
 
-    addStudentButton?.addEventListener("click", showStudentSearchField);
-    studentSearchField?.addEventListener("blur", showAddStudentButton);
-    studentSearchField?.addEventListener("keydown", showStudentModal);
+    const isStudent = @isStudent.ToString().ToLower();
+    let isUserListFiltered = false;
+    let filterUsersQuery = null;
+    let userListPageIndex = 0;
+    let filteredUserListPageIndex = 0;
+    let filteredUserCount = 0;
 
-    function showStudentSearchField()
+    studentSearchField?.addEventListener("keydown", filterStudentList);
+    userList?.addEventListener("click", showStudentModal);
+    userListClearButton?.addEventListener("click", clearUserListFilter);
+    userListFirst?.addEventListener("click", () => changeUserListPage(-Infinity));
+    userListBack?.addEventListener("click", () => changeUserListPage(-1));
+    userListNext?.addEventListener("click", () => changeUserListPage(1));
+    userListLast?.addEventListener("click", () => changeUserListPage(Infinity));
+    document.addEventListener("DOMContentLoaded", () => {
+        if (isStudent) return;
+        showUnfilteredListPage(0);
+    });
+
+    function filterStudentList(event)
     {
-        addStudentButton.classList.remove("d-flex");
-        addStudentButton.classList.add("d-none");
-        studentSearchFieldRoot.classList.remove("d-none");
-        studentSearchFieldRoot.classList.add("d-block");
+        if (event.key !== "Enter") return;
 
-        studentSearchField.focus();
+        isUserListFiltered = true;
+        filterUsersQuery = encodeURIComponent(studentSearchField.value.trim());
+
+        userListClearButton.classList.remove("d-none");
+
+        event.preventDefault();
+
+        showFilteredListPage(0);
     }
 
-    function showAddStudentButton()
+    function clearUserListFilter()
     {
-        studentSearchFieldRoot.classList.remove("d-block");
-        studentSearchFieldRoot.classList.add("d-none");
-        addStudentButton.classList.remove("d-none");
-        addStudentButton.classList.add("d-flex");
+        isUserListFiltered = false;
+        filterUsersQuery = null;
+        filteredUserListPageIndex = 0;
+        filteredUserCount = 0;
+
+        userListClearButton.classList.add("d-none");
+        studentSearchField.value = "";
+
+        showUnfilteredListPage(0);
+    }
+
+    function changeUserListPage(indexOffset)
+    {
+        if (isUserListFiltered)
+        {
+            const maxPages = Math.ceil(filteredUserCount / @UserConstants.UsersPerPage);
+            const newPageIndex = Math.max(0, Math.min(maxPages - 1, filteredUserListPageIndex + indexOffset));
+
+            if (newPageIndex !== filteredUserListPageIndex)
+            {
+                filteredUserListPageIndex = newPageIndex;
+                showFilteredListPage(filteredUserListPageIndex);
+            }
+        }
+        else
+        {
+            const maxPages = Math.ceil(@Model.UserCount / @UserConstants.UsersPerPage);
+            const pageIndex = Math.max(0, Math.min(maxPages - 1, userListPageIndex + indexOffset));
+
+            if (pageIndex !== userListPageIndex)
+            {
+                userListPageIndex = pageIndex;
+                showUnfilteredListPage(userListPageIndex);
+            }
+        }
     }
 
     async function showStudentModal(event)
     {
-        if (event.key !== "Enter") return;
+        const item = event.target.closest(".userListItem");
+        if (!item) return;
 
-        const query = studentSearchField.value;
-
-        event.preventDefault();
-        studentSearchField.value = "";
-
-        const response = await fetch(`@Url.Action("GetStudent", "Profile")?courseId=@Model.CourseId&query=${encodeURIComponent(query)}`);
+        const userId = item.dataset.userId;
+        const response = await fetch(`@Url.Action("GetStudent", "Profile")?courseId=@Model.CourseId&userId=${userId}`);
         const userResponse = await response.json();
 
         const { user, status } = userResponse;
 
+        let errorMessage = null;
         if (status === @((int)GetStudentStatus.NotFound))
-        {
-            showMessageToast("This user doesn't exist.");
-            return;
-        }
+            errorMessage = "This user doesn't exist.";
         else if (status === @((int)GetStudentStatus.AlreadyEnrolled))
+            errorMessage = "This user is already enrolled in the course.";
+        else if (user.Id === @Model.InstructorId)
+            errorMessage = "You cannot enroll in your own course.";
+
+        if (errorMessage)
         {
-            showMessageToast("This user is already enrolled in the course.");
+            showMessageToast(errorMessage);
             return;
         }
 
@@ -182,20 +257,49 @@
         modal.show();
     }
 
-    //window.addEventListener("load", () => {
-    //    addStudentButton = document.getElementById("addStudentButton");
-    //    studentSearchFieldRoot = document.getElementById("studentSearchFieldRoot");
-    //    studentSearchField = document.getElementById("studentSearchField");
-    //    courseStudentModal = document.getElementById("courseStudentModal");
-    //    addStudentName = document.getElementById("addStudentName");
-    //    addStudentUsername = document.getElementById("addStudentUsername");
-    //    addStudentEmail = document.getElementById("addStudentEmail");
-    //    addStudentId = document.getElementById("addStudentId");
-    //    addStudentImage = document.getElementById("addStudentImage");
-        
-    //    addStudentButton?.addEventListener("click", showStudentSearchField);
-    //    studentSearchField?.addEventListener("blur", showAddStudentButton);
-    //    studentSearchField?.addEventListener("keydown", showStudentModal);
-    //});
+    async function showUnfilteredListPage(pageIndex)
+    {
+        const response = await fetch(`@Url.Action("GetUserList", "Profile")?pageIndex=${pageIndex}`);
+        const users = await response.json();
+
+        const maxPages =  Math.ceil(@Model.UserCount / @UserConstants.UsersPerPage);
+        userListPage.innerText = `${pageIndex + 1}/${maxPages}`;
+
+        renderListUsers(users);
+    }
+
+     async function showFilteredListPage(pageIndex)
+     {
+         const response = await fetch(`@Url.Action("GetFilteredUserList", "Profile")?query=${filterUsersQuery}&pageIndex=${pageIndex}`);
+         const usersResponse = await response.json();
+
+         const { users, count } = usersResponse;
+
+         filteredUserListPageIndex = pageIndex;
+         filteredUserCount = count;
+
+         const maxPages = Math.ceil(filteredUserCount / @UserConstants.UsersPerPage);
+         userListPage.innerText = `${pageIndex + 1}/${maxPages}`;
+
+         renderListUsers(users);
+     }
+
+    function renderListUsers(users)
+    {
+        userList.innerHTML = "";
+
+        const userListItemTemplate = document.getElementById("userListItemTemplate");
+        for (const user of users)
+        {
+            const userItemDocumentFragment = userListItemTemplate.content.cloneNode(true);
+            const userItem = userItemDocumentFragment.querySelector(".userListItem");
+
+            userItem.dataset.userId = user.Id;
+            userItem.querySelector(".userListFullName").textContent = `${user.LastName} ${user.FirstName}`;
+            userItem.querySelector(".userListUsername").textContent = user.Username;
+
+            userList.appendChild(userItem);
+        }
+    }
 
 </script>

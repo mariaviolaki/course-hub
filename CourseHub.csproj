@@ -202,6 +202,7 @@
     <Compile Include="Models\Courses\NewCourseViewModel.cs" />
     <Compile Include="Models\Users\User.cs" />
     <Compile Include="Models\StudentCourses\StudentCourse.cs" />
+    <Compile Include="Models\Users\UserConstants.cs" />
     <Compile Include="Models\Users\UserEditViewModel.cs" />
     <Compile Include="Models\Users\UserEnums.cs" />
     <Compile Include="Models\Users\UserLoginViewModel.cs" />

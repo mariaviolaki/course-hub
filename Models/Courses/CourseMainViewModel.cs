@@ -14,6 +14,7 @@ namespace CourseHub.Models.Courses
         public string InstructorLastName { get; set; }
         public string StudentUsername { get; set; }
         public string ImageName { get; set; }
+        public int UserCount { get; set; } = 0;
         public List<UserPreviewViewModel> Students { get; set; }
     }
 }
