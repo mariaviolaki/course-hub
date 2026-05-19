@@ -3,7 +3,7 @@
 CourseHub is an ASP.NET MVC web application using SQL Server, Entity Framework, Bootstrap, AJAX, and LINQ. It includes partial views, pagination, filtering, and responsive UI components.
 
 <p align="center">
-  <img src="SitePages.gif" width="90%" style="border-radius: 6px;" />
+  <img src="SitePages.gif" width="90%" />
 </p>
 
 ## Features
