@@ -23,14 +23,5 @@ namespace CourseHub
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
-
-        //protected void Application_BeginRequest()
-        //{
-        //    HttpContext context = HttpContext.Current;
-        //    string path = context.Request.Path;
-
-        //    if (path.Any(c => char.IsUpper(c)))
-        //        context.Response.RedirectPermanent(path.ToLower() + context.Request.Url.Query);
-        //}
     }
 }

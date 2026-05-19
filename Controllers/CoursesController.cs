@@ -17,12 +17,6 @@ namespace CourseHub.Controllers
 
         public ActionResult Courses()
         {
-            //db.Courses.RemoveRange(db.Courses);
-            //db.SaveChanges();
-
-            //db.StudentCourses.RemoveRange(db.StudentCourses);
-            //db.SaveChanges();
-
             CourseListViewModel viewModel = new CourseListViewModel();
             viewModel.StudentCourses = db.Courses
                 .Select(c => new CoursePreviewLargeViewModel()

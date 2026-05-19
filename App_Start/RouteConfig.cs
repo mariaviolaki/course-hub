@@ -38,12 +38,6 @@ namespace CourseHub
                 defaults: new { controller = "Profile", action = "Profile" }
             );
 
-            //routes.MapRoute(
-            //    name: "ProfileActions",
-            //    url: "Profile/{action}",
-            //    defaults: new { controller = "Profile" }
-            //);
-
             routes.MapRoute(
                 name: "Login",
                 url: "Login",
