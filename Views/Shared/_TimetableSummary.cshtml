@@ -1,0 +1,41 @@
+﻿@model CourseHub.Models.Users.TimetableViewModel
+@using CourseHub.Utilities
+@using CourseHub.Models.Courses
+
+<div class="d-flex d-flex justify-content-center row">
+    <div class="col-12 col-md-10 col-lg-8 d-grid shadow m-0 p-0 border-start border-dark" style="grid-template-columns: repeat(1, 1fr)">
+        @foreach (WeekDay weekDay in Enum.GetValues(typeof(WeekDay)))
+        {
+            if (weekDay != WeekDay.None)
+            {
+                <div>
+                    <div class="bg-dark text-light d-flex justify-content-center align-items-center" style="width: 100%; height: 50px">
+                        <span class="p-0 m-0" style="">@weekDay.ToString()</span>
+                    </div>
+
+                    @{
+                        Model.Courses.TryGetValue(weekDay, out List<TimetableCourseViewModel> courses);
+                    }
+
+                    @if (courses != null)
+                    {
+                        foreach (TimetableCourseViewModel course in courses)
+                        {
+                            int courseStartHour = course.LectureStartMinutes / 60;
+                            int courseEndHour = (int)Math.Ceiling(((double)course.LectureStartMinutes + (double)course.LectureDurationMinutes) / 60.0);
+
+                            <a class="text-decoration-none" href="@Url.LowerAction("Course", "Courses", new { id = course.CourseId })">
+                                <div class="courseCell p-1 d-flex flex-column border border-dark border-top-0 border-start-0 justify-content-center align-items-center"
+                                     style="width: 100%; height: 120px;">
+                                    <span class="text-muted fw-semibold mb-2">@courseStartHour.ToString("D2"):00 - @courseEndHour.ToString("D2"):00</span>
+                                    <span class="text-dark">@course.CourseName</span>
+                                </div>
+                            </a>
+                        }
+                    }
+
+                </div>
+            }
+        }
+    </div>
+</div>

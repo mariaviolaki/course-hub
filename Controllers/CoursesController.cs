@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using System.Xml.Linq;
 using CourseHub.Data;
 using CourseHub.Models.Courses;
 using CourseHub.Models.StudentCourses;
@@ -25,7 +23,7 @@ namespace CourseHub.Controllers
             //db.StudentCourses.RemoveRange(db.StudentCourses);
             //db.SaveChanges();
 
-        CourseListViewModel viewModel = new CourseListViewModel();
+            CourseListViewModel viewModel = new CourseListViewModel();
             viewModel.StudentCourses = db.Courses
                 .Select(c => new CoursePreviewLargeViewModel()
                 {
@@ -96,6 +94,9 @@ namespace CourseHub.Controllers
             viewModel.Name = course.Name;
             viewModel.Description = course.Description;
             viewModel.ImageName = course.ImageName;
+            viewModel.LectureWeekDay = course.LectureWeekDay;
+            viewModel.LectureStartMinutes = course.LectureStartMinutes;
+            viewModel.LectureDurationMinutes = course.LectureDurationMinutes;
             viewModel.InstructorFirstName = course.Instructor.FirstName;
             viewModel.InstructorLastName = course.Instructor.LastName;
             viewModel.StudentUsername = student?.Username;
@@ -167,6 +168,18 @@ namespace CourseHub.Controllers
                 return View(newCourse);
             }
 
+            if (newCourse.LectureStartMinutes < 0 || newCourse.LectureStartMinutes > Constants.MaxMinutesInDay)
+            {
+                ModelState.AddModelError("LectureStartMinutes", "Please select a valid start time for new lectures.");
+                return View(newCourse);
+            }
+
+            if (newCourse.LectureDurationMinutes < Constants.MinLectureDurationMinutes || newCourse.LectureDurationMinutes > Constants.MaxLectureDurationMinutes)
+            {
+                ModelState.AddModelError("LectureDurationMinutes", "Duration should be at least 30 minutes and less than 6 hours.");
+                return View(newCourse);
+            }
+
             if (UploadedImage == null || UploadedImage.ContentLength == 0)
             {
                 ModelState.AddModelError("ImageName", "Please upload a valid course image.");
@@ -190,8 +203,11 @@ namespace CourseHub.Controllers
             course.ImageName = imageName;
             course.CreatedAt = DateTime.Now;
             course.Rating = CourseConstants.DefaultRating;
+			course.LectureWeekDay = newCourse.LectureWeekDay;
+			course.LectureStartMinutes = newCourse.LectureStartMinutes;
+			course.LectureDurationMinutes = newCourse.LectureDurationMinutes;
 
-            db.Courses.Add(course);
+			db.Courses.Add(course);
             db.SaveChanges();
 
             return MethodExtensions.RedirectToLowerRoute(this, "ProfileMain");

@@ -2,6 +2,12 @@
 @using CourseHub.Models.Courses
 @using CourseHub.Utilities
 
+@{ 
+    string controller = ViewContext.RouteData.Values["controller"].ToString().ToLower();
+    string action = ViewContext.RouteData.Values["action"].ToString().ToLower();
+}
+
+
 <div class="container">
     @if (Model.StudentCourses.Count == 0 && Model.InstructorCourses.Count == 0)
     {
@@ -15,8 +21,19 @@
     {
         if (Model.InstructorCourses.Count > 0)
         {
-            <div class="m-0 mb-5">
-                <h2 class="px-4 px-md-2 py-2 fw-normal">Teaching</h2>
+            <div class="m-0 pb-3 mb-5">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <h2 class="px-4 px-md-2 py-2 fw-normal">Teaching</h2>
+
+                    @if (controller == "profile" && action == "profile")
+                    {
+                        <a href="@Url.LowerAction("TeacherTimetable", "Profile")"
+                           class="btn btn-outline-dark d-flex flex-row">
+                            <i class="bi bi-calendar me-2"></i>
+                            <span>View Timetable</span>
+                        </a>
+                    }
+                </div>
 
                 @foreach (CoursePreviewLargeViewModel course in Model.InstructorCourses)
                 {
@@ -28,14 +45,29 @@
 
         if (Model.StudentCourses.Count > 0)
         {
-            <div class="m-0 mt-3">
-                <h2 class="px-4 px-md-2 py-2 fw-normal">Learning</h2>
+            if (Model.InstructorCourses.Count > 0)
+            {
+                <div class="bg-dark mt-5 mb-4" style="height: 5px; width: 100%"></div>
+            }
+
+            <div class="m-0">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <h2 class="px-4 px-md-2 py-2 fw-normal">Learning</h2>
+
+                    @if (controller == "profile" && action == "profile")
+                    {
+                        <a href="@Url.LowerAction("StudentTimetable", "Profile")"
+                           class="btn btn-outline-dark d-flex flex-row">
+                            <i class="bi bi-calendar me-2"></i>
+                            <span>View Timetable</span>
+                        </a>
+                    }
+                </div>
 
                 @foreach (CoursePreviewLargeViewModel course in Model.StudentCourses)
                 {
                     @Html.Partial("_CoursePreviewLarge", course)
                 }
-
             </div>
         }
     }

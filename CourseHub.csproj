@@ -191,6 +191,10 @@
     <Compile Include="Migrations\202605060946010_RequiredCourseColumns.Designer.cs">
       <DependentUpon>202605060946010_RequiredCourseColumns.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202605151047132_CourseDayTime.cs" />
+    <Compile Include="Migrations\202605151047132_CourseDayTime.Designer.cs">
+      <DependentUpon>202605151047132_CourseDayTime.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Courses\Course.cs" />
     <Compile Include="Models\Courses\CourseConstants.cs" />
@@ -200,6 +204,8 @@
     <Compile Include="Models\Courses\CoursePreviewLargeViewModel.cs" />
     <Compile Include="Models\Courses\CoursePreviewSmallViewModel.cs" />
     <Compile Include="Models\Courses\NewCourseViewModel.cs" />
+    <Compile Include="Models\Courses\TimetableCourseViewModel.cs" />
+    <Compile Include="Models\Users\TimetableViewModel.cs" />
     <Compile Include="Models\Users\User.cs" />
     <Compile Include="Models\StudentCourses\StudentCourse.cs" />
     <Compile Include="Models\Users\UserConstants.cs" />
@@ -211,6 +217,7 @@
     <Compile Include="Models\Users\UserSignupViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilities\Constants.cs" />
+    <Compile Include="Utilities\Enums.cs" />
     <Compile Include="Utilities\Files.cs" />
     <Compile Include="Utilities\General.cs" />
     <Compile Include="Utilities\MethodExtensions.cs" />
@@ -2366,6 +2373,9 @@
     <Content Include="Views\Courses\Course.cshtml" />
     <Content Include="Views\Courses\NewCourse.cshtml" />
     <Content Include="Views\Shared\_CoursePreviewLarge.cshtml" />
+    <Content Include="Views\Profile\Timetable.cshtml" />
+    <Content Include="Views\Shared\_TimetableFull.cshtml" />
+    <Content Include="Views\Shared\_TimetableSummary.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2448,6 +2458,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202605060946010_RequiredCourseColumns.resx">
       <DependentUpon>202605060946010_RequiredCourseColumns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202605151047132_CourseDayTime.resx">
+      <DependentUpon>202605151047132_CourseDayTime.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

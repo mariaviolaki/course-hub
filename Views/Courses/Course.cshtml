@@ -4,43 +4,55 @@
 
 @{
     ViewBag.Title = @Model.Name;
-    bool isStudent = Session["UserId"] != null && (int)Session["UserId"] != Model.InstructorId;
+    bool isInstructor = Session["UserId"] != null && (int)Session["UserId"] == Model.InstructorId;
+
+    string weekDayText = @Model.LectureWeekDay.GetDisplayName();
+    string weekDayHoursText = (Model.LectureStartMinutes / 60).ToString("D2");
+    string weekDayMinutesText = (Model.LectureStartMinutes % 60).ToString("D2");
 }
 
 <div class="container">
     <div class="row">
         <div class="col m-0 mx-lg-5">
-            <h2 class="fw-normal">@Model.Name</h2>
+            <div class="d-flex flex-row justify-content-between align-items-center mb-4">
+                <h2 class="p-0 m-0 fw-normal">@Model.Name</h2>
+                @if (!isInstructor && Model.StudentUsername == null)
+                {
+                    <form class="" method="post" action="@Url.LowerAction("BuyCourse", "Courses", new { id = Model.CourseId })">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-lg btn-dark">Buy Now</button>
+                    </form>
+                }
+            </div>
+
             <p class="text-muted mt-3 mb-5 fs-5">@Model.Description</p>
 
-            <div class="row d-flex justify-content-between align-items-start flex-column flex-lg-row justify-content-lg-between align-items-lg-end">
-                <div class="col-12 col-lg-8">
-                    <img src="@Url.Content(Constants.ImagePathCourses + Model.ImageName)"
-                         class="rounded mx-0" style="object-fit: cover; object-position: center; width: 100%; max-width: 500px; height: auto;" />
-                    <p class="m-0 mt-3 p-0 align-text-bottom">
-                        <span class="text-dark text-uppercase fw-semibold">Instructor: </span>
-                        <span class="text-muted fw-normal">@Model.InstructorFirstName @Model.InstructorLastName</span>
-                    </p>
-
-                    @if (isStudent && Model.StudentUsername != null)
-                    {
-                        <h5 class="mt-5 p-3 bg-light" style="border: 1px solid black; border-left: 5px solid black;">You have already purchased this course.</h5>
-                    }
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    @if (isStudent && Model.StudentUsername == null)
-                    {
-                        <form class="mb-4 d-flex justify-content-end" method="post" action="@Url.LowerAction("BuyCourse", "Courses", new { id = Model.CourseId })">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-lg btn-dark mt-5">Buy Now</button>
-                        </form>
-                    }
+           <div class="pb-4">
+               <div style="position:relative">
+                   <img src="@Url.Content(Constants.ImagePathCourses + Model.ImageName)"
+                        class="blurred-bg mx-0" style="object-fit: cover; object-position: center; width: 100%; height: 200px;" />
+                   <div style="background-color: rgba(0,0,0,0.5); position:absolute; inset: 0"></div>
+               </div>
+                
+                <p class="m-0 mt-3 p-0 align-text-bottom">
+                    <span class="text-dark text-uppercase fw-semibold">Instructor: </span>
+                    <span class="text-muted fw-normal">@Model.InstructorFirstName @Model.InstructorLastName</span>
+                </p>
+                <div
+                     class="d-inline-block m-0 mt-5 pt-3 pb-4 ps-4 pe-5"
+                     style="background: linear-gradient(to bottom, #e9ecef, #f8f9fa); border: 1px solid #6c757d; border-top: 6px solid #6c757d;">
+                    <div>
+                        <i class="bi bi-calendar-check me-1"></i>
+                        <span class="fw-semibold m-0 p-0 fs-5" style="color: #212529;">New Lectures Every:</span>
+                    </div>
+                    <p class="text-muted fw-normal m-0 p-0 mt-1">@weekDayText (@weekDayHoursText:@weekDayMinutesText UTC)</p>
                 </div>
             </div>
 
-            @if (Model.Students != null)
+            @if (isInstructor && Model.Students != null)
             {
+                <hr class="mt-5" />
+
                 <div class="d-flex flex-wrap justify-content-between align-items-start my-5">
 
                     <div class="col-12 col-md-6 col-lg-7 col-xl-9 mb-5">
@@ -78,7 +90,7 @@
                             </div>
                             <button id="userListClearButton" class="btn btn-dark ms-3 d-none"><i class="bi bi-trash-fill"></i></button>
                         </div>
-                        
+
                         <div id="userList" class="list-group"></div>
                         <template id="userListItemTemplate">
                             <div class="userListItem bg-white py-1 px-2 list-group-item rounded-0" style="cursor: pointer;">
@@ -89,7 +101,7 @@
                                 </div>
                             </div>
                         </template>
-                       
+
                         <div class="mt-4 d-flex flex-row justify-content-center btn-group">
                             <button id="userListFirst" class="btn btn-dark"><i class="bi bi-skip-start"></i></button>
                             <button id="userListBack" class="btn btn-dark"><i class="bi bi-play" style="transform: scaleX(-1); display: inline-block;"></i></button>
@@ -98,9 +110,9 @@
                             <button id="userListLast" class="btn btn-dark"><i class="bi bi-skip-end"></i></button>
                         </div>
                     </div>
-       
+
                 </div>
-                                
+
 
                 <div id="courseStudentModal" class="modal fade">
                     <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
@@ -146,7 +158,7 @@
     const userListLast = document.getElementById("userListLast");
     const userListPage = document.getElementById("userListPage");
 
-    const isStudent = @isStudent.ToString().ToLower();
+    const isInstructor = @isInstructor.ToString().ToLower();
     let isUserListFiltered = false;
     let filterUsersQuery = null;
     let userListPageIndex = 0;
@@ -161,7 +173,7 @@
     userListNext?.addEventListener("click", () => changeUserListPage(1));
     userListLast?.addEventListener("click", () => changeUserListPage(Infinity));
     document.addEventListener("DOMContentLoaded", () => {
-        if (isStudent) return;
+        if (!isInstructor) return;
         showUnfilteredListPage(0);
     });
 
@@ -243,9 +255,9 @@
             return;
         }
 
-        addStudentName.innerText = `${user.FirstName} ${user.LastName}`;
-        addStudentUsername.innerText = user.Username;
-        addStudentEmail.innerText = user.Email;
+        addStudentName.textContent = `${user.FirstName} ${user.LastName}`;
+        addStudentUsername.textContent = user.Username;
+        addStudentEmail.textContent = user.Email;
         addStudentId.value = user.Id;
 
         const imagePath = user.ProfileImageName
@@ -263,7 +275,7 @@
         const users = await response.json();
 
         const maxPages =  Math.ceil(@Model.UserCount / @UserConstants.UsersPerPage);
-        userListPage.innerText = `${pageIndex + 1}/${maxPages}`;
+        userListPage.textContent = `${pageIndex + 1}/${maxPages}`;
 
         renderListUsers(users);
     }
@@ -279,7 +291,7 @@
          filteredUserCount = count;
 
          const maxPages = Math.ceil(filteredUserCount / @UserConstants.UsersPerPage);
-         userListPage.innerText = `${pageIndex + 1}/${maxPages}`;
+         userListPage.textContent = `${pageIndex + 1}/${maxPages}`;
 
          renderListUsers(users);
      }

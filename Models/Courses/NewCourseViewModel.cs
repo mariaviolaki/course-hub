@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
+using CourseHub.Utilities;
 
 namespace CourseHub.Models.Courses
 {
@@ -22,6 +23,15 @@ namespace CourseHub.Models.Courses
 
         [Required]
         public CourseLevel Level { get; set; }
+
+        [Required]
+        public WeekDay LectureWeekDay { get; set; }
+
+        [Required]
+        public int LectureStartMinutes { get; set; }
+
+        [Required]
+        public int LectureDurationMinutes { get; set; }
 
         [Required]
         [Range(0, 200)]

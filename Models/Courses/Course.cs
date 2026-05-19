@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using CourseHub.Models.StudentCourses;
 using CourseHub.Models.Users;
+using CourseHub.Utilities;
 
 namespace CourseHub.Models.Courses
 {
@@ -37,6 +38,15 @@ namespace CourseHub.Models.Courses
 
         [Required]
         public string ImageName { get; set; }
+
+        [Required]
+        public WeekDay LectureWeekDay { get; set; }
+
+        [Required]
+        public int LectureStartMinutes { get; set; }
+
+        [Required]
+        public int LectureDurationMinutes { get; set; }
 
         [Required]
         public int InstructorId { get; set; }

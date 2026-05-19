@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using CourseHub.Models.Users;
+using CourseHub.Utilities;
 
 namespace CourseHub.Models.Courses
 {
@@ -14,6 +15,9 @@ namespace CourseHub.Models.Courses
         public string InstructorLastName { get; set; }
         public string StudentUsername { get; set; }
         public string ImageName { get; set; }
+        public WeekDay LectureWeekDay { get; set; }
+        public int LectureStartMinutes { get; set; }
+        public int LectureDurationMinutes { get; set; }
         public int UserCount { get; set; } = 0;
         public List<UserPreviewViewModel> Students { get; set; }
     }

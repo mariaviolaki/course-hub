@@ -1,5 +1,5 @@
 ﻿@model CourseHub.Models.Courses.NewCourseViewModel
-@using CourseHub.Utilities
+@using CourseHub.Utilities;
 @using CourseHub.Models.Courses;
 
 @{
@@ -8,12 +8,12 @@
 
 <div class="container">
     <div class="row justify-content-center mb-5">
-        <form id="new-course-form" action="@Url.LowerAction("NewCourse", "Courses")" method="post" enctype="multipart/form-data" class="col-12 col-lg-10 col-xl-9 shadow-sm p-4 p-lg-5">
+        <form id="new-course-form" action="@Url.LowerAction("NewCourse", "Courses")" method="post" enctype="multipart/form-data" class="col-12 col-lg-10 col-xl-9 shadow-sm py-4 px-lg-4 px-xl-5">
             @Html.AntiForgeryToken()
 
             <div class="d-flex flex-lg-row flex-column justify-content-between align-items-center">
 
-                <div style="width: 280px;">
+                <div class="col-8 col-md-5 col-lg-4">
                     <div class="d-flex justify-content-center mb-4">
                         <div style="position:relative;">
                             <img src="@Url.Content($"{Constants.ImagePathRoot}DefaultImage.jpg")"
@@ -57,51 +57,111 @@
                             <div class="text-danger">@Html.ValidationMessageFor(m => m.Level)</div>
                         </div>
 
-                        <div class="my-2 mx-4" style="width: 100%;">
+                        <div style="width: 100%;" class="my-2 mx-4">
+                            <h5 class="m-0 p-0 mb-2 ms-1 fw-normal text-uppercase small">New Lectures Every</h5>
+                            <select id="LectureWeekDay" name="LectureWeekDay" class="form-select w-100">
+                                @foreach (WeekDay level in Enum.GetValues(typeof(WeekDay)))
+                                {
+                                    if (level != WeekDay.None)
+                                    {
+                                        <option value="@level" class="p-2">@level.GetDisplayName()</option>
+                                    }
+                                }
+                            </select>
+                            <div class="text-danger">@Html.ValidationMessageFor(m => m.LectureWeekDay)</div>
+                        </div>
 
-                            <input type="hidden" id="Price" , name="Price" />
+                        <div style="width: 100%;" class="my-2 mx-4">
 
-                            <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center">
-                                <h5 class="m-0 p-0 ms-1 fw-normal text-uppercase small" style="height:auto">Price</h5>
-                                <div class="m-0 p-0 btn-group">
-                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(-10)">-10</button>
-                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-start-0 border-end-0" onclick="addToInteger(-1)">-1</button>
-                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-end-0" onclick="addToInteger(+1)">+1</button>
-                                    <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(+10)">+10</button>
-                                </div>
+                            <input type="hidden" id="LectureStartMinutes" name="LectureStartMinutes" />
+
+                            <h5 class="m-0 p-0 mb-2 ms-1 fw-normal text-uppercase small">Time of New Lectures</h5>
+                            <div class="d-flex flex-row">
+                                <select id="StartHours" name="StartHours" class="form-select w-100 me-1">
+                                    @for (int i = 0; i < 24; i++)
+                                    {
+                                        <option value="@i" class="p-2">@i.ToString("D2")</option>
+                                    }
+                                </select>
+                                <select id="StartMinutes" name="StartMinutes" class="form-select w-100 ms-1">
+                                    @for (int i = 0; i < 60; i++)
+                                    {
+                                        <option value="@i" class="p-2">@i.ToString("D2")</option>
+                                    }
+                                </select>
                             </div>
+                            <div class="text-danger">@Html.ValidationMessageFor(m => m.LectureStartMinutes)</div>
+                        </div>
 
-                            <div class="d-flex flex-row mt-2">
-                                <input disabled type="text" value="$"
-                                       class="rounded-0 text-center bg-light border border-end-0" style="width: 20px; margin:0; padding:0; border: 0;" />
-                                <input id="price-integer" type="text" placeholder="100"
-                                       class="form-control rounded-0 text-end" />
-                                <input disabled type="text" value="."
-                                       class="rounded-0 text-center bg-light border-top border-bottom" style="width: 14px; margin:0; padding:0; border: 0;" />
-                                <input id="price-fraction" placeholder="00" type="text"
-                                       class="rounded-0 form-control" style="width: 50px" />
+                        <div style="width: 100%;" class="my-2 mx-4">
+
+                            <input type="hidden" id="LectureDurationMinutes" name="LectureDurationMinutes" />
+
+                            <h5 class="m-0 p-0 mb-2 ms-1 fw-normal text-uppercase small">Max Lecture Duration</h5>
+                            <div class="d-flex flex-row">
+                                <select id="DurationHours" name="DurationHours" class="form-select w-100 me-1">
+                                    @for (int i = 0; i < 6; i++)
+                                    {
+                                        <option value="@i" class="p-2">@i</option>
+                                    }
+                                </select>
+                                <select id="DurationMinutes" name="DurationMinutes" class="form-select w-100 ms-1">
+                                    @for (int i = 0; i < 60; i++)
+                                    {
+                                        <option value="@i" class="p-2">@i.ToString("D2")</option>
+                                    }
+                                </select>
                             </div>
-
+                            <div class="text-danger">@Html.ValidationMessageFor(m => m.LectureDurationMinutes)</div>
                         </div>
 
                     </div>
                 </div>
 
-                <div>
-                    <div class="form-floating mt-4 mb-3 mx-4" style="width: 280px;">
+                <div class="col-8 col-md-5 col-lg-4">
+
+                    <div class="form-floating mt-4 mb-3 w-100">
                         <input required id="Name" name="Name" type="text" value="@Model.Name" placeholder="Course Name" class="form-control ps-3 pe-3">
                         <label for="Name">Course Name</label>
                         <div class="text-danger">@Html.ValidationMessageFor(m => m.Name)</div>
                     </div>
 
-                    <div class="form-floating mb-3 mx-4" style="width: 280px;">
+                    <div class="form-floating mb-3 w-100">
                         <textarea required id="Description" name="Description" placeholder="Course Description"
                                   class="form-control ps-3 pe-3" style="height: 250px;">@Model.Description</textarea>
                         <label for="Description">Course Description</label>
                         <div class="text-danger">@Html.ValidationMessageFor(m => m.Description)</div>
                     </div>
+
+                    <div class="my-2" style="width: 100%;">
+
+                        <input type="hidden" id="Price" , name="Price" />
+
+                        <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center">
+                            <h5 class="m-0 p-0 ms-1 fw-normal text-uppercase small" style="height:auto">Price</h5>
+                            <div class="m-0 p-0 btn-group">
+                                <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(-10)">-10</button>
+                                <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-start-0 border-end-0" onclick="addToInteger(-1)">-1</button>
+                                <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small border-end-0" onclick="addToInteger(+1)">+1</button>
+                                <button type="button" class="m-0 p-0 px-1 btn btn-outline-dark small" onclick="addToInteger(+10)">+10</button>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-row mt-2">
+                            <input disabled type="text" value="$"
+                                   class="rounded-0 text-center bg-light border border-end-0" style="width: 20px; margin:0; padding:0; border: 0;" />
+                            <input id="price-integer" type="text" placeholder="0"
+                                   class="form-control rounded-0 text-end" />
+                            <input disabled type="text" value="."
+                                   class="rounded-0 text-center bg-light border-top border-bottom" style="width: 14px; margin:0; padding:0; border: 0;" />
+                            <input id="price-fraction" placeholder="00" type="text"
+                                   class="rounded-0 form-control" style="width: 50px" />
+                        </div>
+
+                    </div>
+
                 </div>
-                                                
+
             </div>
 
             <div class="d-flex justify-content-between mt-5 mx-2">
@@ -127,14 +187,28 @@
         fractionField.addEventListener("input", limitFractionInput);
         fractionField.addEventListener("blur", padFractionInput);
 
-        form.addEventListener("submit", () => {
-            const integerValue = parseInt(integerField.value) || 0;
-            const fractionValue = parseInt(fractionField.value) || "0";
-            const priceValue = integerValue + "." + fractionValue.padStart(2, "0");
-
-            document.getElementById("Price").value = priceValue;
-        });
+        form.addEventListener("submit", submitFormData);
     });
+
+    function submitFormData()
+    {
+        // Price
+        const integerValue = parseInt(integerField.value) || 0;
+        const fractionValue = parseInt(fractionField.value) || "0";
+        const priceValue = integerValue + "." + fractionValue.padStart(2, "0");
+
+        // Start time
+        const startHours = parseInt(document.getElementById("StartHours").value);
+        const startMinutes = parseInt(document.getElementById("StartMinutes").value);
+
+        // Duration time
+        const durationHours = parseInt(document.getElementById("DurationHours").value);
+        const durationMinutes = parseInt(document.getElementById("DurationMinutes").value);
+
+        document.getElementById("Price").value = priceValue;
+        document.getElementById("LectureStartMinutes").value = startHours * 60 + startMinutes;
+        document.getElementById("LectureDurationMinutes").value = durationHours * 60 + durationMinutes;
+    }
 
     function previewImage(event)
     {

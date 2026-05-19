@@ -1,10 +1,14 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
 using System.Web;
 using System.Web.Mvc;
 using CourseHub.Data;
 using CourseHub.Models.Courses;
+using CourseHub.Models.StudentCourses;
 using CourseHub.Models.Users;
 using CourseHub.Utilities;
 
@@ -198,6 +202,49 @@ namespace CourseHub.Controllers
                 .ToList();
 
             return Json(new { users, count }, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult StudentTimetable()
+        {
+            int userId = Session["UserId"] == null ? 0 : (int)Session["UserId"];
+            if (userId == 0) return MethodExtensions.RedirectToLowerAction(this, "Login", "Home");
+
+            User user = db.Users.Include("StudentCourses.Course.Instructor").FirstOrDefault(u => u.Id == userId);
+            ICollection<StudentCourse> studentCourses = user.StudentCourses;
+
+            TimetableViewModel timetable = new TimetableViewModel();
+            timetable.IsTeaching = false;
+            timetable.EarliestHour = studentCourses.Min(c => c.Course.LectureStartMinutes) / 60;
+            timetable.LatestHour = (studentCourses.Max(c => c.Course.LectureStartMinutes + c.Course.LectureDurationMinutes) - 1) / 60;
+           
+            timetable.Courses = studentCourses
+                .Select(c => TimetableCourseViewModel.FromCourse(c.Course, c.Course.Instructor))
+                .GroupBy(c => c.LectureDay)
+                .ToDictionary(g => g.Key, g => g.OrderBy(c => c.LectureStartMinutes).ToList());
+
+            return View("Timetable", timetable);
+        }
+
+        public ActionResult TeacherTimetable()
+        {
+            int userId = Session["UserId"] == null ? 0 : (int)Session["UserId"];
+            if (userId == 0) return MethodExtensions.RedirectToLowerAction(this, "Login", "Home");
+
+            User user = db.Users.Include("CreatedCourses").FirstOrDefault(u => u.Id == userId);
+            ICollection<Course> studentCourses = user.CreatedCourses;
+
+            TimetableViewModel timetable = new TimetableViewModel();
+            timetable.IsTeaching = true;
+            timetable.EarliestHour = studentCourses.Min(c => c.LectureStartMinutes) / 60;
+            timetable.LatestHour = (studentCourses.Max(c => c.LectureStartMinutes + c.LectureDurationMinutes) - 1) / 60;
+
+
+            timetable.Courses = user.CreatedCourses
+                .Select(c => TimetableCourseViewModel.FromCourse(c, user))
+                .GroupBy(c => c.LectureDay)
+                .ToDictionary(g => g.Key, g => g.OrderBy(c => c.LectureStartMinutes).ToList());
+
+            return View("Timetable", timetable);
         }
     }
 }

@@ -1,0 +1,51 @@
+﻿@model CourseHub.Models.Users.TimetableViewModel
+@using CourseHub.Utilities
+@using CourseHub.Models.Courses
+
+@{
+    ViewBag.Title = "Timetable";
+}
+
+<h2 class="pb-5 fw-normal">@(Model.IsTeaching ? "Teacher's" : "Student's") Timetable</h2>
+<div id="timetableSummary" class="d-none">@Html.Partial("_TimetableSummary", Model)</div>
+<div id="timetableFull" class="d-none">@Html.Partial("_TimetableFull", Model)</div>
+
+<style>
+
+    .courseCell {
+        background-color: #E1E1E3;
+        transition: background-color 0.2s ease;
+    }
+
+        .courseCell:hover {
+            background-color: #EDEEF0;
+        }
+</style>
+
+<script>
+    const timetableSummary = document.getElementById("timetableSummary");
+    const timetableFull = document.getElementById("timetableFull");
+
+    window.addEventListener("resize", loadTimetable);
+
+    function loadTimetable()
+    {
+        if (window.innerWidth < 1100)
+        {
+            timetableFull.classList.remove("d-block");
+            timetableFull.classList.add("d-none");
+            timetableSummary.classList.remove("d-none");
+            timetableSummary.classList.add("d-block");
+        }
+        else
+        {
+            timetableSummary.classList.remove("d-block");
+            timetableSummary.classList.add("d-none");
+            timetableFull.classList.remove("d-none");
+            timetableFull.classList.add("d-block");
+        }
+    }
+
+    loadTimetable();
+
+</script>
